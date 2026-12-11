@@ -97,6 +97,16 @@
   lessonView.appendChild(lessonBody);
   lessonView.appendChild(lessonActions);
 
+  // 選択項目で開いた解答状態を元データにも保存し、項目を移動して戻っても維持する。
+  lessonBody.addEventListener('toggle', function (event) {
+    var details = event.target;
+    if (!details || details.tagName !== 'DETAILS' || currentIndex < 0) return;
+    var sourceDetails = items[currentIndex].el.querySelectorAll('.ex details');
+    var visibleDetails = lessonBody.querySelectorAll('.ex details');
+    var detailIndex = Array.prototype.indexOf.call(visibleDetails, details);
+    if (detailIndex >= 0 && sourceDetails[detailIndex]) sourceDetails[detailIndex].open = details.open;
+  }, true);
+
   var currentIndex = -1;
   var visibleItems = items.slice();
   var qEl = document.getElementById('q');
@@ -205,7 +215,14 @@
     });
     items.forEach(function (item) { item.li.hidden = visibleItems.indexOf(item) === -1; });
     tocBody.querySelectorAll('.toc-unit').forEach(function (group) {
-      group.hidden = !group.querySelector('.toc-item:not([hidden])');
+      var hasMatch = !!group.querySelector('.toc-item:not([hidden])');
+      group.hidden = !hasMatch;
+      if (words.length) {
+        var list = group.querySelector('ol');
+        var toggle = group.querySelector('.toc-unit-toggle');
+        list.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+      }
     });
     tocBody.querySelectorAll('.toc-grade').forEach(function (group) {
       group.hidden = !group.querySelector('.toc-unit:not([hidden])');
