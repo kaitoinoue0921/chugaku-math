@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中学数学 公式と要点</title>
-<meta name="description" content="中1から中3までの数学の公式と要点を単元ごとに整理。ひとつずつミニ例題つきで、答えはタップで確認できます。">
+<meta name="description" content="中1から中3までの数学の公式と要点を、左右2ペインで項目ごとに学習。公式・解説・例題をまとめて確認できます。">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,12 +15,14 @@
     <nav class="grade-nav" aria-label="学年">
       <a href="#g1">中1</a><a href="#g2">中2</a><a href="#g3">中3</a>
     </nav>
+    <div class="top-actions"><button type="button" id="toggle-sidebar" aria-expanded="true">一覧を隠す</button><button type="button" id="theme-toggle">暗い表示にする</button></div>
   </div>
 </header>
 
 <main class="page-layout">
 <aside class="sidebar" aria-label="学習ナビ">
-<p class="lead">中1から中3までの数学で、覚えておくと解ける公式と考え方を単元順に並べました。各項目の下に小さな例題があります。まず自分で解いてから「答えを見る」を押してください。</p>
+<p class="lead">左側で学年・単元・項目を選ぶと、右側にその項目だけが表示されます。</p>
+<div class="progress-panel" aria-label="学習進捗"><div class="progress-heading"><strong>学習進捗</strong><span id="progress-count">0 / 0</span></div><div class="progress-track"><span id="progress-bar"></span></div><p><span id="review-count">復習リスト 0件</span><span id="progress-percent">0%</span></p></div>
 <div class="search">
   <input type="search" id="q" placeholder="項目をさがす（例：三平方　比例　因数分解）" autocomplete="off" aria-label="項目をさがす">
   <p class="search-count" id="q-count" aria-live="polite" hidden></p>
@@ -30,10 +32,14 @@
   <button type="button" id="close-all">答えをすべて閉じる</button>
 </div>
 
-<nav class="toc" id="toc" aria-label="目次"><h2>目次</h2></nav>
+<button type="button" class="toc-toggle" id="toggle-toc" aria-expanded="true">目次を閉じる</button>
+<nav class="toc" id="toc" aria-label="学習項目一覧"><h2>学習項目</h2></nav>
 </aside>
 
 <div class="content">
+<div class="content-toolbar"><div class="content-hint">左の項目を選択すると、ここに解説が表示されます。</div><div class="lesson-stepper"><button type="button" id="prev-item" disabled>← 前へ</button><span id="lesson-position">1 / 1</span><button type="button" id="next-item" disabled>次へ →</button></div></div>
+<section id="lesson-view" aria-live="polite"><p class="lesson-placeholder">左側から学習したい項目を選択してください。</p></section>
+<div id="content-source" hidden>
 
 <!-- ===================== 中1 ===================== -->
 <section class="grade" id="g1">
@@ -908,6 +914,7 @@ $$AB:AC=BD:DC$$</div>
 </article>
 </section>
 </section>
+</div>
 </div>
 </main>
 
