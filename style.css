@@ -461,3 +461,123 @@ main.page-layout.sidebar-collapsed .sidebar { display:none; }
   #content-source .grade, #content-source .unit, #content-source .item { display:block !important; }
   #content-source .ex details { display:block; }
 }
+
+
+/* 図解・操作できる関数グラフ */
+.visual-panel {
+  margin: 18px 0;
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--point-bg);
+}
+.visual-panel-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:4px;
+}
+.visual-panel-header strong { font-size:15px; }
+.visual-panel-header span {
+  color:var(--muted);
+  font-size:11px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:1px 8px;
+}
+.visual-description { color:var(--muted); font-size:13px; margin:3px 0 12px !important; }
+.visual-svg { display:block; width:100%; max-width:660px; height:auto; margin:4px auto; overflow:visible; }
+.visual-svg text { fill:var(--muted); font-family:inherit; }
+.graph-controls { display:flex; flex-wrap:wrap; align-items:end; gap:10px 18px; margin:10px 0 4px; }
+.graph-control {
+  display:grid;
+  grid-template-columns:auto 150px 34px;
+  align-items:center;
+  gap:8px;
+  color:var(--text);
+  font-size:12px;
+}
+.graph-control input { width:100%; accent-color:var(--accent); cursor:pointer; }
+.graph-control output { font-variant-numeric:tabular-nums; text-align:right; font-weight:700; }
+.graph-sign-toggle {
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:7px;
+  padding:5px 10px;
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+.graph-sign-toggle[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+.graph-formula {
+  text-align:center;
+  color:var(--accent);
+  font-size:14px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  padding-top:3px;
+}
+
+/* 例題解説を文単位で進める */
+.answer-steps { margin-top:4px; }
+.answer-step-list { line-height:1.9; }
+.answer-step { animation:answer-step-in .16s ease-out; }
+.answer-step[hidden] { display:none !important; }
+.answer-step-controls {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  padding-top:9px;
+  border-top:1px solid var(--line);
+}
+.answer-step-status {
+  color:var(--muted);
+  font-size:11px;
+  margin-right:auto;
+  font-variant-numeric:tabular-nums;
+}
+.answer-step-controls button {
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--text);
+  padding:5px 10px;
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+.answer-step-controls button:disabled { opacity:.4; cursor:not-allowed; }
+.answer-step-controls button:not(:disabled):last-child {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+@keyframes answer-step-in {
+  from { opacity:.55; transform:translateY(3px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* キーボード操作と動きを抑える設定への対応 */
+:where(button, a, input, summary):focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+@media (max-width: 600px) {
+  .visual-panel { padding:12px; margin:14px 0; }
+  .graph-controls { display:grid; grid-template-columns:1fr; gap:8px; }
+  .graph-control { grid-template-columns:90px minmax(80px,1fr) 30px; }
+  .answer-step-controls { justify-content:space-between; }
+  .answer-step-status { width:100%; }
+}
