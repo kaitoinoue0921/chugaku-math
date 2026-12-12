@@ -429,12 +429,19 @@
       var answer = details.querySelector('div');
       if (!summary || !answer) return;
 
-      var parts = answer.innerHTML.split('。');
+      var parts = answer.innerHTML.split(/([、。])/);
       var chunks = [];
-      parts.forEach(function (part, index) {
-        var chunk = part + (index < parts.length - 1 ? '。' : '');
-        if (chunk.replace(/<[^>]*>/g, '').trim()) chunks.push(chunk);
+      var pending = '';
+      parts.forEach(function (part) {
+        if (part === '、' || part === '。') {
+          pending += part;
+          if (pending.replace(/<[^>]*>/g, '').trim()) chunks.push(pending);
+          pending = '';
+        } else {
+          pending += part;
+        }
       });
+      if (pending.replace(/<[^>]*>/g, '').trim()) chunks.push(pending);
       if (!chunks.length) return;
 
       answer.innerHTML = '';
@@ -501,7 +508,8 @@
     var visual = buildVisualPanel(item);
     if (visual && !card.querySelector('figure, svg')) {
       var point = card.querySelector('.point');
-      card.insertBefore(visual, point || card.querySelector('.ex') || card.children[1]);
+      var insertionPoint = point ? point.nextSibling : (card.querySelector('.ex') || card.children[1]);
+      card.insertBefore(visual, insertionPoint);
     }
     enhanceAnswerStages(card);
 
