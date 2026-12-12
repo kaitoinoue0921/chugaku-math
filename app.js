@@ -171,6 +171,322 @@
     reviewButton.textContent = needsReview ? '復習リストから外す' : '復習に追加';
   }
 
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function svgNode(tag, attrs, parent) {
+    var node = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs || {}).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function svgLabel(svg, x, y, value, anchor, size) {
+    var node = svgNode('text', {
+      x: x, y: y, 'text-anchor': anchor || 'middle',
+      'font-size': size || 13, fill: 'currentColor'
+    }, svg);
+    node.textContent = value;
+    return node;
+  }
+
+  function visualShell(title, description) {
+    var panel = document.createElement('section');
+    panel.className = 'visual-panel';
+    var header = document.createElement('div');
+    header.className = 'visual-panel-header';
+    var heading = document.createElement('strong');
+    heading.textContent = title;
+    var hint = document.createElement('span');
+    hint.textContent = '図で確認';
+    header.appendChild(heading);
+    header.appendChild(hint);
+    var copy = document.createElement('p');
+    copy.className = 'visual-description';
+    copy.textContent = description;
+    panel.appendChild(header);
+    panel.appendChild(copy);
+    return panel;
+  }
+
+  function createGraphPanel(type) {
+    var config = {
+      proportion: { title: '比例 y = ax', description: '比例定数 a を動かすと、直線の傾きが変化します。グラフは必ず原点を通ります。' },
+      inverse: { title: '反比例 y = a / x', description: '比例定数 a の符号でグラフの位置が変わります。x = 0 では定義されません。' },
+      linear: { title: '一次関数 y = ax + b', description: 'a は傾き、b は y 切片です。2つの値を変えて直線の動きを確認できます。' },
+      quadratic: { title: '二次関数 y = ax²', description: 'a の符号で開く向き、絶対値で開き方が変わります。' }
+    }[type];
+    var panel = visualShell(config.title, config.description);
+    panel.classList.add('graph-visual');
+
+    var controls = document.createElement('div');
+    controls.className = 'graph-controls';
+    var svg = svgNode('svg', {
+      viewBox: '0 0 520 330', role: 'img',
+      'aria-label': config.title + 'のグラフ。スライダーで係数を変更できます。'
+    });
+    svg.classList.add('visual-svg');
+    var formula = document.createElement('div');
+    formula.className = 'graph-formula';
+    formula.setAttribute('aria-live', 'polite');
+    panel.appendChild(controls);
+    panel.appendChild(svg);
+    panel.appendChild(formula);
+
+    var a = type === 'inverse' ? 2 : (type === 'quadratic' ? 1 : 2);
+    var b = 1;
+    var sign = 1;
+
+    function addSlider(labelText, min, max, step, value, callback) {
+      var label = document.createElement('label');
+      label.className = 'graph-control';
+      var name = document.createElement('span');
+      name.textContent = labelText;
+      var output = document.createElement('output');
+      output.textContent = String(value);
+      var input = document.createElement('input');
+      input.type = 'range';
+      input.min = min;
+      input.max = max;
+      input.step = step;
+      input.value = value;
+      input.setAttribute('aria-label', labelText);
+      input.addEventListener('input', function () {
+        var next = Number(input.value);
+        output.textContent = String(next);
+        callback(next);
+        draw();
+      });
+      label.appendChild(name);
+      label.appendChild(input);
+      label.appendChild(output);
+      controls.appendChild(label);
+      return input;
+    }
+
+    if (type === 'inverse') {
+      var signButton = document.createElement('button');
+      signButton.type = 'button';
+      signButton.className = 'graph-sign-toggle';
+      signButton.textContent = 'a は正';
+      signButton.setAttribute('aria-pressed', 'false');
+      signButton.addEventListener('click', function () {
+        sign *= -1;
+        signButton.textContent = sign > 0 ? 'a は正' : 'a は負';
+        signButton.setAttribute('aria-pressed', String(sign < 0));
+        draw();
+      });
+      controls.appendChild(signButton);
+      addSlider('比例定数 |a|', 1, 6, 1, 2, function (value) { a = value; });
+    } else if (type === 'linear') {
+      addSlider('傾き a', -3, 3, 0.5, 2, function (value) { a = value; });
+      addSlider('切片 b', -4, 4, 0.5, 1, function (value) { b = value; });
+    } else if (type === 'quadratic') {
+      addSlider('係数 a', -2, 2, 0.5, 1, function (value) { a = value; });
+    } else {
+      addSlider('比例定数 a', -3, 3, 0.5, 2, function (value) { a = value; });
+    }
+
+    function draw() {
+      svg.innerHTML = '';
+      var xMin = -5, xMax = 5;
+      var yMin = type === 'quadratic' ? -8 : -6;
+      var yMax = type === 'quadratic' ? 8 : 6;
+      var left = 48, right = 500, top = 20, bottom = 285;
+      var width = right - left, height = bottom - top;
+      function px(x) { return left + (x - xMin) / (xMax - xMin) * width; }
+      function py(y) { return top + (yMax - y) / (yMax - yMin) * height; }
+
+      for (var gx = xMin; gx <= xMax; gx += 1) {
+        svgNode('line', {
+          x1: px(gx), y1: top, x2: px(gx), y2: bottom,
+          stroke: 'var(--line)', 'stroke-width': 1
+        }, svg);
+        if (gx !== 0) svgLabel(svg, px(gx), py(0) + 18, String(gx), 'middle', 10);
+      }
+      var yStep = type === 'quadratic' ? 2 : 1;
+      for (var gy = yMin; gy <= yMax; gy += yStep) {
+        svgNode('line', {
+          x1: left, y1: py(gy), x2: right, y2: py(gy),
+          stroke: 'var(--line)', 'stroke-width': 1
+        }, svg);
+        if (gy !== 0) svgLabel(svg, left - 10, py(gy) + 4, String(gy), 'end', 10);
+      }
+      svgNode('line', { x1: left, y1: py(0), x2: right, y2: py(0), stroke: 'var(--muted)', 'stroke-width': 1.8 }, svg);
+      svgNode('line', { x1: px(0), y1: top, x2: px(0), y2: bottom, stroke: 'var(--muted)', 'stroke-width': 1.8 }, svg);
+      svgLabel(svg, right - 4, py(0) - 9, 'x', 'end', 12);
+      svgLabel(svg, px(0) + 12, top + 10, 'y', 'start', 12);
+      svgLabel(svg, px(0) - 10, py(0) + 17, 'O', 'end', 11);
+
+      var d = '';
+      var drawing = false;
+      for (var i = 0; i <= 500; i++) {
+        var x = xMin + (xMax - xMin) * i / 500;
+        var y;
+        if (type === 'proportion') y = a * x;
+        else if (type === 'inverse') y = (sign * a) / x;
+        else if (type === 'linear') y = a * x + b;
+        else y = a * x * x;
+        if (!Number.isFinite(y) || y < yMin || y > yMax || (type === 'inverse' && Math.abs(x) < 0.08)) {
+          drawing = false;
+          continue;
+        }
+        d += (drawing ? 'L' : 'M') + px(x).toFixed(2) + ' ' + py(y).toFixed(2) + ' ';
+        drawing = true;
+      }
+      svgNode('path', {
+        d: d.trim(), fill: 'none', stroke: 'var(--accent)',
+        'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }, svg);
+
+      if (type === 'proportion') formula.textContent = '現在の式： y = ' + a + 'x';
+      else if (type === 'inverse') formula.textContent = '現在の式： y = ' + (sign * a) + ' / x';
+      else if (type === 'linear') formula.textContent = '現在の式： y = ' + a + 'x ' + (b < 0 ? '− ' + Math.abs(b) : '+ ' + b);
+      else formula.textContent = '現在の式： y = ' + a + 'x²';
+    }
+    draw();
+    return panel;
+  }
+
+  function createStaticVisual(type) {
+    var descriptions = {
+      similar: ['相似な三角形', '対応する角が等しく、対応する辺の比が一定になります。平行線を引くと小さな三角形と大きな三角形が相似になります。'],
+      probability: ['確率の樹形図', '各段階の分かれ方を枝で表し、最後に条件に合う結果を数えます。']
+    };
+    var info = descriptions[type];
+    var panel = visualShell(info[0], info[1]);
+    var svg = svgNode('svg', {
+      viewBox: '0 0 500 260', role: 'img', 'aria-label': info[0] + 'の模式図'
+    });
+    svg.classList.add('visual-svg');
+    panel.appendChild(svg);
+
+    function line(x1, y1, x2, y2, dashed) {
+      svgNode('line', {
+        x1: x1, y1: y1, x2: x2, y2: y2,
+        stroke: 'var(--accent)', 'stroke-width': 2.5,
+        'stroke-dasharray': dashed ? '6 5' : 'none'
+      }, svg);
+    }
+    if (type === 'similar') {
+      line(60, 220, 440, 220);
+      line(60, 220, 190, 25);
+      line(190, 25, 440, 220);
+      line(155, 220, 92.5, 171.25, true);
+      line(92.5, 171.25, 190, 25, true);
+      svgLabel(svg, 48, 237, 'A', 'middle', 14);
+      svgLabel(svg, 450, 237, 'B', 'middle', 14);
+      svgLabel(svg, 190, 18, 'C', 'middle', 14);
+      svgLabel(svg, 154, 239, 'D', 'middle', 13);
+      svgLabel(svg, 82, 171, 'E', 'middle', 13);
+      svgLabel(svg, 282, 204, '大きな三角形', 'middle', 12);
+      svgLabel(svg, 124, 120, '小さな三角形', 'middle', 12);
+    } else {
+      var points = [
+        [62, 128], [205, 65], [205, 195],
+        [365, 30], [365, 98], [365, 162], [365, 230]
+      ];
+      line(points[0][0], points[0][1], points[1][0], points[1][1]);
+      line(points[0][0], points[0][1], points[2][0], points[2][1]);
+      line(points[1][0], points[1][1], points[3][0], points[3][1]);
+      line(points[1][0], points[1][1], points[4][0], points[4][1]);
+      line(points[2][0], points[2][1], points[5][0], points[5][1]);
+      line(points[2][0], points[2][1], points[6][0], points[6][1]);
+      points.forEach(function (point) {
+        svgNode('circle', { cx: point[0], cy: point[1], r: 4, fill: 'var(--accent)' }, svg);
+      });
+      svgLabel(svg, 60, 151, '開始', 'middle', 12);
+      svgLabel(svg, 205, 45, '表 1/2', 'middle', 12);
+      svgLabel(svg, 205, 218, '裏 1/2', 'middle', 12);
+      svgLabel(svg, 380, 31, '表・表', 'start', 12);
+      svgLabel(svg, 380, 101, '表・裏', 'start', 12);
+      svgLabel(svg, 380, 165, '裏・表', 'start', 12);
+      svgLabel(svg, 380, 233, '裏・裏', 'start', 12);
+    }
+    return panel;
+  }
+
+  function buildVisualPanel(item) {
+    var unit = normalize(item.unitTitle);
+    var title = normalize(item.title);
+    if (unit.indexOf('比例と反比例') !== -1) {
+      if (title.indexOf('反比例') !== -1 || title.indexOf('グラフ上の点') !== -1) return createGraphPanel('inverse');
+      if (title.indexOf('比例') !== -1) return createGraphPanel('proportion');
+    }
+    if (unit.indexOf('一次関数') !== -1) return createGraphPanel('linear');
+    if (unit.indexOf('関数') !== -1 && (title.indexOf('グラフ') !== -1 || title.indexOf('変化の割合') !== -1 || title.indexOf('変域') !== -1 || title.indexOf('放物線') !== -1)) {
+      return createGraphPanel('quadratic');
+    }
+    if (unit.indexOf('相似') !== -1 && title.indexOf('相似条件') !== -1) return createStaticVisual('similar');
+    if (unit.indexOf('確率') !== -1 && title.indexOf('求め方') !== -1) return createStaticVisual('probability');
+    return null;
+  }
+
+  function enhanceAnswerStages(card) {
+    card.querySelectorAll('.ex details').forEach(function (details) {
+      if (details.dataset.staged === 'true') return;
+      var summary = details.querySelector('summary');
+      var answer = details.querySelector('div');
+      if (!summary || !answer) return;
+
+      var parts = answer.innerHTML.split('。');
+      var chunks = [];
+      parts.forEach(function (part, index) {
+        var chunk = part + (index < parts.length - 1 ? '。' : '');
+        if (chunk.replace(/<[^>]*>/g, '').trim()) chunks.push(chunk);
+      });
+      if (!chunks.length) return;
+
+      answer.innerHTML = '';
+      answer.classList.add('answer-steps');
+      var steps = document.createElement('div');
+      steps.className = 'answer-step-list';
+      steps.setAttribute('aria-live', 'polite');
+      var status = document.createElement('span');
+      status.className = 'answer-step-status';
+      var controls = document.createElement('div');
+      controls.className = 'answer-step-controls';
+      var previous = document.createElement('button');
+      previous.type = 'button';
+      previous.textContent = '前のステップ';
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.textContent = '次のステップ';
+      var current = 0;
+
+      chunks.forEach(function (chunk, index) {
+        var step = document.createElement('div');
+        step.className = 'answer-step';
+        step.innerHTML = chunk;
+        step.hidden = index !== 0;
+        steps.appendChild(step);
+      });
+
+      function showStep(index) {
+        current = Math.max(0, Math.min(chunks.length - 1, index));
+        Array.prototype.forEach.call(steps.children, function (step, stepIndex) {
+          step.hidden = stepIndex !== current;
+        });
+        status.textContent = 'STEP ' + (current + 1) + ' / ' + chunks.length;
+        previous.disabled = current === 0;
+        next.disabled = current === chunks.length - 1;
+        next.textContent = current === chunks.length - 1 ? '最後のステップ' : '次のステップ';
+      }
+      previous.addEventListener('click', function () { showStep(current - 1); });
+      next.addEventListener('click', function () { showStep(current + 1); });
+      controls.appendChild(status);
+      if (chunks.length > 1) {
+        controls.appendChild(previous);
+        controls.appendChild(next);
+      }
+      answer.appendChild(steps);
+      answer.appendChild(controls);
+      summary.textContent = chunks.length > 1 ? '解説を段階表示' : '解説を見る';
+      details.dataset.staged = 'true';
+      showStep(0);
+    });
+  }
+
   function render(index, updateHash) {
     if (index < 0 || index >= items.length) return;
     currentIndex = index;
@@ -182,6 +498,12 @@
     card.hidden = false;
     card.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
     lessonBody.appendChild(card);
+    var visual = buildVisualPanel(item);
+    if (visual && !card.querySelector('figure, svg')) {
+      var point = card.querySelector('.point');
+      card.insertBefore(visual, point || card.querySelector('.ex') || card.children[1]);
+    }
+    enhanceAnswerStages(card);
 
     items.forEach(function (entry) {
       entry.link.classList.toggle('is-active', entry.id === item.id);
@@ -310,12 +632,11 @@
     });
   });
 
-  function setAll(open) {
-    source.querySelectorAll('.ex details').forEach(function (details) { details.open = open; });
+  function setCurrentAnswers(open) {
     lessonBody.querySelectorAll('.ex details').forEach(function (details) { details.open = open; });
   }
-  document.getElementById('open-all').addEventListener('click', function () { setAll(true); });
-  document.getElementById('close-all').addEventListener('click', function () { setAll(false); });
+  document.getElementById('open-all').addEventListener('click', function () { setCurrentAnswers(true); });
+  document.getElementById('close-all').addEventListener('click', function () { setCurrentAnswers(false); });
 
   // ダークモード。初回はOS設定に合わせ、その後は本人の選択を保持する。
   var themeButton = document.getElementById('theme-toggle');
