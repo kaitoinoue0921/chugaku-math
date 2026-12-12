@@ -204,6 +204,20 @@
     updateQuestionFeedback(ex, key);
   }
 
+  var validQuestionKeys = [];
+  items.forEach(function (item) {
+    item.el.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
+      validQuestionKeys.push(questionKey(item, exampleIndex));
+    });
+  });
+  var cleanedWrongExamples = wrongExamples.filter(function (key, index) {
+    return validQuestionKeys.indexOf(key) !== -1 && wrongExamples.indexOf(key) === index;
+  });
+  if (cleanedWrongExamples.length !== wrongExamples.length) {
+    wrongExamples = cleanedWrongExamples;
+    writeSet('math-learning-wrong-examples-v1', wrongExamples);
+  }
+
   function updateProgress() {
     var count = completed.length;
     var percent = items.length ? Math.round(count / items.length * 100) : 0;
@@ -839,6 +853,7 @@
     reviewMode = false;
     currentIndex = index;
     lastNormalIndex = index;
+    updateWrongReviewButton();
     var item = items[index];
     breadcrumb.textContent = item.gradeTitle + '　/　' + item.unitTitle;
     lessonBody.innerHTML = '';
@@ -876,6 +891,7 @@
   function showNoResults() {
     reviewMode = false;
     currentIndex = -1;
+    updateWrongReviewButton();
     lessonBody.innerHTML = '<div class="lesson-empty"><strong>該当する項目がありません</strong><p>検索語を短くするか、別のキーワードを入力してください。</p></div>';
     breadcrumb.textContent = '検索結果';
     positionEl.textContent = '0 / 0';
