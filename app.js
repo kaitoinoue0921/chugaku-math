@@ -116,6 +116,10 @@
   var nextButton = document.getElementById('next-item');
   var completed = readSet('math-learning-completed-v1');
   var review = readSet('math-learning-review-v1');
+  var wrongExamples = readSet('math-learning-wrong-examples-v1');
+  var wrongReviewButton = document.getElementById('wrong-review-toggle');
+  var reviewMode = false;
+  var lastNormalIndex = 0;
 
   function readSet(key) {
     try {
@@ -135,13 +139,79 @@
     else list.splice(index, 1);
   }
 
+  function questionKey(item, exampleIndex) {
+    return item.id + '::example-' + (exampleIndex + 1);
+  }
+
+  function updateWrongReviewButton() {
+    if (!wrongReviewButton) return;
+    wrongReviewButton.textContent = reviewMode
+      ? '学習に戻る'
+      : '間違えた問題を復習（' + wrongExamples.length + '）';
+    wrongReviewButton.setAttribute('aria-pressed', String(reviewMode));
+    wrongReviewButton.classList.toggle('is-active', reviewMode);
+  }
+
+  function updateQuestionFeedback(ex, key) {
+    var isWrong = has(wrongExamples, key);
+    var status = ex.querySelector('.question-feedback-status');
+    var addButton = ex.querySelector('.question-mark-wrong');
+    var solvedButton = ex.querySelector('.question-mark-solved');
+    if (!status || !addButton || !solvedButton) return;
+    status.textContent = isWrong ? '復習対象に登録済み' : '未登録';
+    addButton.disabled = isWrong;
+    addButton.textContent = isWrong ? '復習対象 ✓' : '間違えた';
+    solvedButton.hidden = !isWrong;
+  }
+
+  function attachQuestionActions(ex, item, exampleIndex) {
+    if (ex.dataset.questionFeedback === 'true') return;
+    ex.dataset.questionFeedback = 'true';
+    var key = questionKey(item, exampleIndex);
+    var row = document.createElement('div');
+    row.className = 'question-feedback';
+    var status = document.createElement('span');
+    status.className = 'question-feedback-status';
+    var addButton = document.createElement('button');
+    addButton.type = 'button';
+    addButton.className = 'question-mark-wrong';
+    addButton.textContent = '間違えた';
+    addButton.addEventListener('click', function () {
+      if (!has(wrongExamples, key)) wrongExamples.push(key);
+      writeSet('math-learning-wrong-examples-v1', wrongExamples);
+      updateQuestionFeedback(ex, key);
+      updateProgress();
+    });
+    var solvedButton = document.createElement('button');
+    solvedButton.type = 'button';
+    solvedButton.className = 'question-mark-solved';
+    solvedButton.textContent = '解けたので解除';
+    solvedButton.addEventListener('click', function () {
+      var index = wrongExamples.indexOf(key);
+      if (index !== -1) wrongExamples.splice(index, 1);
+      writeSet('math-learning-wrong-examples-v1', wrongExamples);
+      if (reviewMode) {
+        renderWrongReviewPanel();
+      } else {
+        updateQuestionFeedback(ex, key);
+        updateProgress();
+      }
+    });
+    row.appendChild(status);
+    row.appendChild(addButton);
+    row.appendChild(solvedButton);
+    ex.appendChild(row);
+    updateQuestionFeedback(ex, key);
+  }
+
   function updateProgress() {
     var count = completed.length;
     var percent = items.length ? Math.round(count / items.length * 100) : 0;
     document.getElementById('progress-count').textContent = count + ' / ' + items.length;
     document.getElementById('progress-bar').style.width = percent + '%';
     document.getElementById('progress-percent').textContent = percent + '%';
-    document.getElementById('review-count').textContent = '復習リスト ' + review.length + '件';
+    document.getElementById('review-count').textContent = '単元復習 ' + review.length + '件 / 間違い ' + wrongExamples.length + '問';
+    updateWrongReviewButton();
     items.forEach(function (item) {
       var status = item.link.querySelector('.toc-item-status');
       status.textContent = has(completed, item.id) ? '✓' : (has(review, item.id) ? '↻' : '');
@@ -406,9 +476,219 @@
     return panel;
   }
 
+
+  function createConstructionPanel() {
+    var panel = visualShell('コンパスと定規で行う基本の作図', '作図の種類を切り替え、距離や角度を動かして、補助線と交点の関係を確認できます。');
+    panel.classList.add('construction-visual');
+
+    var tabs = document.createElement('div');
+    tabs.className = 'construction-tabs';
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', '作図の種類');
+    var controls = document.createElement('div');
+    controls.className = 'construction-controls';
+    var svg = svgNode('svg', {
+      viewBox: '0 0 520 320',
+      role: 'img',
+      'aria-label': '選択した作図の補助線と交点を示す図'
+    });
+    svg.classList.add('visual-svg');
+    var steps = document.createElement('ol');
+    steps.className = 'construction-steps';
+    panel.appendChild(tabs);
+    panel.appendChild(controls);
+    panel.appendChild(svg);
+    panel.appendChild(steps);
+
+    var modes = [
+      { id: 'bisector', label: '垂直二等分線' },
+      { id: 'angle', label: '角の二等分線' },
+      { id: 'perpendicular', label: '垂線' }
+    ];
+    var activeMode = 'bisector';
+    var parameter = 200;
+    var tabButtons = {};
+
+    function drawLine(x1, y1, x2, y2, color, width, dash) {
+      svgNode('line', {
+        x1: x1, y1: y1, x2: x2, y2: y2,
+        stroke: color || 'var(--muted)',
+        'stroke-width': width || 2,
+        'stroke-dasharray': dash || 'none',
+        'stroke-linecap': 'round'
+      }, svg);
+    }
+    function drawCircle(cx, cy, radius, color, dash, width) {
+      svgNode('circle', {
+        cx: cx, cy: cy, r: radius,
+        fill: 'none',
+        stroke: color || 'var(--accent)',
+        'stroke-width': width || 1.8,
+        'stroke-dasharray': dash || '6 5',
+        opacity: .78
+      }, svg);
+    }
+    function drawPoint(x, y, label, dx, dy) {
+      svgNode('circle', { cx: x, cy: y, r: 4.5, fill: 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 1.5 }, svg);
+      svgLabel(svg, x + (dx || 0), y + (dy || -11), label, 'middle', 13);
+    }
+    function makeSlider(labelText, min, max, step, value) {
+      controls.innerHTML = '';
+      var label = document.createElement('label');
+      label.className = 'construction-control';
+      var name = document.createElement('span');
+      name.textContent = labelText;
+      var input = document.createElement('input');
+      input.type = 'range';
+      input.min = min;
+      input.max = max;
+      input.step = step;
+      input.value = value;
+      input.setAttribute('aria-label', labelText);
+      var output = document.createElement('output');
+      output.textContent = value;
+      input.addEventListener('input', function () {
+        parameter = Number(input.value);
+        output.textContent = String(parameter) + (activeMode === 'angle' ? '°' : ' px');
+        draw();
+      });
+      label.appendChild(name);
+      label.appendChild(input);
+      label.appendChild(output);
+      controls.appendChild(label);
+    }
+    function setSteps(lines) {
+      steps.innerHTML = '';
+      lines.forEach(function (line) {
+        var li = document.createElement('li');
+        li.textContent = line;
+        steps.appendChild(li);
+      });
+    }
+    function drawBisector() {
+      var distance = parameter;
+      var radius = distance * .65;
+      var offset = Math.sqrt(radius * radius - Math.pow(distance / 2, 2));
+      var ax = 260 - distance / 2;
+      var bx = 260 + distance / 2;
+      var y = 174;
+      svg.innerHTML = '';
+      drawCircle(ax, y, radius, 'var(--accent)', '6 5', 1.7);
+      drawCircle(bx, y, radius, 'var(--accent)', '6 5', 1.7);
+      drawLine(ax, y, bx, y, 'var(--text)', 2.8);
+      drawLine(260, 18, 260, 302, 'var(--accent)', 3);
+      drawPoint(ax, y, 'A', 0, 22);
+      drawPoint(bx, y, 'B', 0, 22);
+      drawPoint(260, y - offset, 'P', 16, -3);
+      drawPoint(260, y + offset, "P′", 17, 5);
+      svgLabel(svg, 275, 26, '垂直二等分線', 'start', 12);
+      setSteps([
+        'A・Bを中心に、同じ半径で円弧を描く。',
+        '2つの円弧の交点P・P′を確認する。',
+        'PとP′を結ぶ。ABの垂直二等分線になる。'
+      ]);
+    }
+    function drawAngleBisector() {
+      var theta = parameter * Math.PI / 180;
+      var ox = 100, oy = 276, rayLength = 270, arcRadius = 55, compassRadius = 78;
+      var ax = ox + rayLength, ay = oy;
+      var bx = ox + rayLength * Math.cos(theta), by = oy - rayLength * Math.sin(theta);
+      var cx = ox + arcRadius, cy = oy;
+      var dx = ox + arcRadius * Math.cos(theta), dy = oy - arcRadius * Math.sin(theta);
+      var halfChord = arcRadius * Math.sin(theta / 2);
+      var radial = arcRadius * Math.cos(theta / 2) + Math.sqrt(compassRadius * compassRadius - halfChord * halfChord);
+      var ex = ox + radial * Math.cos(theta / 2);
+      var ey = oy - radial * Math.sin(theta / 2);
+      svg.innerHTML = '';
+      drawLine(ox, oy, ax, ay, 'var(--text)', 2.8);
+      drawLine(ox, oy, bx, by, 'var(--text)', 2.8);
+      drawCircle(ox, oy, arcRadius, 'var(--muted)', '4 5', 1.4);
+      drawCircle(cx, cy, compassRadius, 'var(--accent)', '6 5', 1.7);
+      drawCircle(dx, dy, compassRadius, 'var(--accent)', '6 5', 1.7);
+      drawLine(ox, oy, ex, ey, 'var(--accent)', 3.2);
+      drawPoint(ox, oy, 'O', -12, 20);
+      drawPoint(ax, ay, 'A', 0, 20);
+      drawPoint(bx, by, 'B', 0, -12);
+      drawPoint(cx, cy, 'C', 0, 19);
+      drawPoint(dx, dy, 'D', -8, -12);
+      drawPoint(ex, ey, 'P', 13, -8);
+      setSteps([
+        '頂点Oを中心に円弧を描き、2辺との交点C・Dをとる。',
+        'C・Dを中心に同じ半径の円弧を描き、交点Pをとる。',
+        'OとPを結ぶ。これが角の二等分線になる。'
+      ]);
+    }
+    function drawPerpendicular() {
+      var baseline = 238;
+      var height = parameter;
+      var px = 260, py = baseline - height;
+      var firstRadius = height * 1.2;
+      var halfDistance = Math.sqrt(firstRadius * firstRadius - height * height);
+      var dx = px - halfDistance, ex = px + halfDistance;
+      var secondRadius = halfDistance * 1.5;
+      var verticalOffset = Math.sqrt(secondRadius * secondRadius - halfDistance * halfDistance);
+      var qx = px, qy = baseline - verticalOffset;
+      svg.innerHTML = '';
+      drawLine(55, baseline, 465, baseline, 'var(--text)', 2.8);
+      drawCircle(px, py, firstRadius, 'var(--muted)', '5 5', 1.5);
+      drawCircle(dx, baseline, secondRadius, 'var(--accent)', '6 5', 1.7);
+      drawCircle(ex, baseline, secondRadius, 'var(--accent)', '6 5', 1.7);
+      drawLine(px, py, px, baseline, 'var(--accent)', 3.2);
+      drawLine(px, baseline - 13, px + 13, baseline - 13, 'var(--accent)', 1.5);
+      drawLine(px + 13, baseline - 13, px + 13, baseline, 'var(--accent)', 1.5);
+      drawPoint(px, py, 'P', 0, -13);
+      drawPoint(dx, baseline, 'D', 0, 20);
+      drawPoint(ex, baseline, 'E', 0, 20);
+      drawPoint(qx, qy, 'Q', 16, -4);
+      svgLabel(svg, 274, baseline + 2, 'H', 'start', 12);
+      setSteps([
+        '点Pを中心に円弧を描き、直線との交点D・Eをとる。',
+        'D・Eを中心に同じ半径の円弧を描き、交点Qをとる。',
+        'PとQを結ぶ。直線との交点Hで垂直に交わる。'
+      ]);
+    }
+    function draw() {
+      if (activeMode === 'bisector') drawBisector();
+      else if (activeMode === 'angle') drawAngleBisector();
+      else drawPerpendicular();
+    }
+    function setMode(mode) {
+      activeMode = mode;
+      Object.keys(tabButtons).forEach(function (key) {
+        tabButtons[key].setAttribute('aria-pressed', String(key === mode));
+      });
+      if (mode === 'bisector') {
+        parameter = 200;
+        makeSlider('線分ABの長さ', 150, 240, 10, parameter);
+      } else if (mode === 'angle') {
+        parameter = 70;
+        makeSlider('角の大きさ', 40, 110, 1, parameter);
+      } else {
+        parameter = 140;
+        makeSlider('点Pと直線の距離', 100, 170, 5, parameter);
+      }
+      var output = controls.querySelector('output');
+      if (output) output.textContent = parameter + (mode === 'angle' ? '°' : ' px');
+      draw();
+    }
+    modes.forEach(function (mode) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'construction-tab';
+      button.textContent = mode.label;
+      button.setAttribute('aria-pressed', String(mode.id === activeMode));
+      button.addEventListener('click', function () { setMode(mode.id); });
+      tabs.appendChild(button);
+      tabButtons[mode.id] = button;
+    });
+    setMode(activeMode);
+    return panel;
+  }
+
   function buildVisualPanel(item) {
     var unit = normalize(item.unitTitle);
     var title = normalize(item.title);
+    if (unit.indexOf('平面図形') !== -1 && title.indexOf('基本の作図') !== -1) return createConstructionPanel();
     if (unit.indexOf('比例と反比例') !== -1) {
       if (title.indexOf('反比例') !== -1 || title.indexOf('グラフ上の点') !== -1) return createGraphPanel('inverse');
       if (title.indexOf('比例') !== -1) return createGraphPanel('proportion');
@@ -494,9 +774,71 @@
     });
   }
 
+
+  function renderWrongReviewPanel() {
+    reviewMode = true;
+    currentIndex = -1;
+    lessonBody.innerHTML = '';
+    breadcrumb.textContent = '間違えた問題の復習';
+    positionEl.textContent = '復習モード';
+    prevButton.disabled = true;
+    nextButton.disabled = true;
+    updateLessonActions();
+    updateWrongReviewButton();
+
+    var entries = [];
+    items.forEach(function (item) {
+      item.el.querySelectorAll('.ex').forEach(function (sourceExample, exampleIndex) {
+        var key = questionKey(item, exampleIndex);
+        if (has(wrongExamples, key)) {
+          entries.push({ item: item, source: sourceExample, exampleIndex: exampleIndex, key: key });
+        }
+      });
+    });
+
+    if (!entries.length) {
+      var empty = document.createElement('div');
+      empty.className = 'wrong-review-empty';
+      var heading = document.createElement('strong');
+      heading.textContent = 'まだ間違えた問題が登録されていません';
+      var explanation = document.createElement('p');
+      explanation.textContent = '各単元の例題を解いたあと、「間違えた」を押すと、ここに問題だけが集まります。解けるようになった問題は「解けたので解除」でリストから外せます。';
+      empty.appendChild(heading);
+      empty.appendChild(explanation);
+      lessonBody.appendChild(empty);
+      updateProgress();
+      return;
+    }
+
+    var summary = document.createElement('p');
+    summary.className = 'wrong-review-summary';
+    summary.textContent = entries.length + '問を復習対象として登録しています。解答は閉じた状態で表示します。';
+    lessonBody.appendChild(summary);
+
+    entries.forEach(function (entry, index) {
+      var article = document.createElement('article');
+      article.className = 'wrong-review-card';
+      var meta = document.createElement('p');
+      meta.className = 'wrong-review-meta';
+      meta.textContent = entry.item.gradeTitle + ' / ' + entry.item.unitTitle + ' / ' + (index + 1) + '問目';
+      var title = document.createElement('h3');
+      title.textContent = entry.item.title;
+      var example = entry.source.cloneNode(true);
+      article.appendChild(meta);
+      article.appendChild(title);
+      article.appendChild(example);
+      attachQuestionActions(example, entry.item, entry.exampleIndex);
+      enhanceAnswerStages(article);
+      lessonBody.appendChild(article);
+    });
+    updateProgress();
+  }
+
   function render(index, updateHash) {
     if (index < 0 || index >= items.length) return;
+    reviewMode = false;
     currentIndex = index;
+    lastNormalIndex = index;
     var item = items[index];
     breadcrumb.textContent = item.gradeTitle + '　/　' + item.unitTitle;
     lessonBody.innerHTML = '';
@@ -505,6 +847,9 @@
     card.hidden = false;
     card.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
     lessonBody.appendChild(card);
+    card.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
+      attachQuestionActions(example, item, exampleIndex);
+    });
     var visual = buildVisualPanel(item);
     if (visual && !card.querySelector('figure, svg')) {
       var point = card.querySelector('.point');
@@ -529,6 +874,7 @@
   }
 
   function showNoResults() {
+    reviewMode = false;
     currentIndex = -1;
     lessonBody.innerHTML = '<div class="lesson-empty"><strong>該当する項目がありません</strong><p>検索語を短くするか、別のキーワードを入力してください。</p></div>';
     breadcrumb.textContent = '検索結果';
@@ -602,6 +948,16 @@
     writeSet('math-learning-review-v1', review);
     updateProgress();
     updateLessonActions();
+  });
+
+  wrongReviewButton.addEventListener('click', function () {
+    if (reviewMode) {
+      reviewMode = false;
+      render(lastNormalIndex >= 0 ? lastNormalIndex : 0);
+    } else {
+      if (currentIndex >= 0) lastNormalIndex = currentIndex;
+      renderWrongReviewPanel();
+    }
   });
 
   document.getElementById('toggle-toc').addEventListener('click', function () {
