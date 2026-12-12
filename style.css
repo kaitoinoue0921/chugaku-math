@@ -581,3 +581,146 @@ main.page-layout.sidebar-collapsed .sidebar { display:none; }
   .answer-step-controls { justify-content:space-between; }
   .answer-step-status { width:100%; }
 }
+
+
+/* 問題単位の誤答記録・復習モード */
+.wrong-review-toggle {
+  display:block;
+  width:100%;
+  margin:8px 0 14px;
+  padding:8px 12px;
+  border:1px solid var(--accent);
+  border-radius:9px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+}
+.wrong-review-toggle:hover,
+.wrong-review-toggle.is-active { filter:brightness(.97); }
+.question-feedback {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+  padding-top:9px;
+  border-top:1px dashed var(--line);
+}
+.question-feedback-status {
+  margin-right:auto;
+  color:var(--muted);
+  font-size:11px;
+}
+.question-feedback button {
+  padding:5px 10px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--text);
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+.question-feedback .question-mark-wrong {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.question-feedback button:disabled {
+  opacity:.55;
+  cursor:default;
+}
+.question-feedback .question-mark-solved {
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.question-feedback .question-mark-solved[hidden] { display:none !important; }
+.wrong-review-summary {
+  margin:0 0 12px;
+  color:var(--muted);
+  font-size:13px;
+}
+.wrong-review-card {
+  margin:0 0 14px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+}
+.wrong-review-card h3 {
+  margin:0 0 10px;
+  font-size:15px;
+}
+.wrong-review-card .ex { margin:0; }
+.wrong-review-meta {
+  margin:0 0 3px;
+  color:var(--muted);
+  font-size:11px;
+}
+.wrong-review-empty {
+  padding:24px;
+  border:1px dashed var(--line);
+  border-radius:12px;
+  background:var(--surface);
+}
+.wrong-review-empty strong { display:block; margin-bottom:5px; }
+.wrong-review-empty p { margin:0; color:var(--muted); font-size:13px; }
+
+/* 基本作図の操作パネル */
+.construction-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:10px 0;
+}
+.construction-tab {
+  padding:6px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--text);
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+.construction-tab[aria-pressed="true"] {
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+}
+.construction-control {
+  display:grid;
+  grid-template-columns:145px minmax(100px,1fr) 52px;
+  align-items:center;
+  gap:10px;
+  margin:8px 0 4px;
+  font-size:12px;
+}
+.construction-control input { width:100%; accent-color:var(--accent); }
+.construction-control output {
+  text-align:right;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.construction-steps {
+  margin:10px 0 0;
+  padding:10px 12px 10px 32px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.75;
+}
+.construction-steps li { padding-left:3px; }
+@media (max-width: 600px) {
+  .question-feedback { gap:6px; }
+  .question-feedback-status { flex-basis:100%; }
+  .construction-tabs { display:grid; grid-template-columns:1fr 1fr; }
+  .construction-tab { width:100%; }
+  .construction-control { grid-template-columns:105px minmax(70px,1fr) 45px; gap:7px; }
+  .wrong-review-card { padding:11px; }
+}
