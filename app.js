@@ -124,6 +124,15 @@
   var wrongExamples = readSet('math-learning-wrong-examples-v1');
   var wrongReviewButton = document.getElementById('wrong-review-toggle');
   var reviewMode = false;
+  // 辞書モード（既定）は解説だけ。学習モードは進捗・復習・答え入力判定つき。
+  var studyMode = false;
+  try { studyMode = localStorage.getItem('math-learning-mode-v1') === 'study'; } catch (error) { /* ignore */ }
+  var modeButton = document.getElementById('mode-toggle');
+  function applyMode() {
+    document.documentElement.setAttribute('data-mode', studyMode ? 'study' : 'dict');
+    modeButton.textContent = studyMode ? '辞書モードにする' : '学習モードにする';
+    modeButton.setAttribute('aria-pressed', String(studyMode));
+  }
   var lastNormalIndex = 0;
 
   function readSet(key) {
@@ -940,7 +949,7 @@
     card.hidden = false;
     card.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
     lessonBody.appendChild(card);
-    card.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
+    if (studyMode) card.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
       attachQuestionActions(example, item, exampleIndex);
     });
     var visual = buildVisualPanel(item);
@@ -949,7 +958,7 @@
       var insertionPoint = point ? point.nextSibling : (card.querySelector('.ex') || card.children[1]);
       card.insertBefore(visual, insertionPoint);
     }
-    enhanceAnswerStages(card);
+    if (studyMode) enhanceAnswerStages(card);
 
     items.forEach(function (entry) {
       entry.link.classList.toggle('is-active', entry.id === item.id);
@@ -1125,6 +1134,14 @@
     });
   }
 
+  modeButton.addEventListener('click', function () {
+    studyMode = !studyMode;
+    try { localStorage.setItem('math-learning-mode-v1', studyMode ? 'study' : 'dict'); } catch (error) { /* ignore */ }
+    applyMode();
+    reviewMode = false;
+    render(currentIndex >= 0 ? currentIndex : lastNormalIndex, false);
+  });
+  applyMode();
   updateProgress();
   var hash = decodeURIComponent((location.hash || '').slice(1));
   var initialIndex = items.findIndex(function (item) { return item.id === hash; });

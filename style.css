@@ -745,3 +745,12 @@ main.page-layout.sidebar-collapsed .sidebar { display:none; }
 .answer-check-result.is-wrong { color:#b7791f; }
 
 .item h5 { margin:16px 0 4px; font-size:14px; color:var(--accent); }
+
+/* 辞書モード（既定）：進捗・復習・答え入力判定を隠す */
+html[data-mode="dict"] .progress-panel,
+html[data-mode="dict"] .wrong-review-toggle,
+html[data-mode="dict"] .lesson-actions,
+html[data-mode="dict"] .toc-item-status,
+html[data-mode="dict"] .answer-check,
+html[data-mode="dict"] .answer-check-result,
+html[data-mode="dict"] .question-feedback { display:none !important; }
