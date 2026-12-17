@@ -6,7 +6,7 @@
 <title>中学数学 公式と要点</title>
 <meta name="description" content="中1から中3までの数学の公式と要点を、左右2ペインで項目ごとに学習。公式・解説・例題をまとめて確認できます。">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="style.css?v=20261212-review2">
+<link rel="stylesheet" href="style.css?v=20261217-answers">
 </head>
 <body>
 <header class="top">
@@ -56,31 +56,56 @@
 <li>違う符号どうしは、絶対値の大きいほうから小さいほうをひき、絶対値の大きいほうの符号をつける。</li>
 <li>ひき算は、ひく数の符号を変えてたし算にする。$a-(-b)=a+b$</li>
 </ul></div>
-<div class="ex"><p class="q">$-7+3-(-5)$ を計算しなさい。</p>
-<details><summary>答えを見る</summary><div>$-7+3+5=1$。ひく数 $-5$ を $+5$ に変えてから左から計算します。</div></details></div>
+<p>数直線で考えると、たすことは右へ、ひくことは左へ進むことです。$-8+(-5)$ は $-8$ からさらに左へ $5$ 進むので $-13$ になります。</p>
+<div class="ex" data-answer="-13"><p class="q">$(-8)+(-5)$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>同じ符号どうしなので絶対値をたして $8+5=13$。共通の符号 $-$ をつけて $-13$ です。</div></details></div>
+<div class="ex" data-answer="1"><p class="q">$-7+3-(-5)$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>ひく数 $-5$ を $+5$ に変えて $-7+3+5$ にします。左から計算して $-7+3=-4$、$-4+5=1$ です。答えは $1$。</div></details></div>
+<div class="ex" data-answer="1"><p class="q">$4-(-6)-9$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>$4-(-6)-9=4+6-9$ と直します。$4+6=10$、$10-9=1$ です。答えは $1$。</div></details></div>
 </article>
 
 <article class="item">
 <h4><span class="no">2</span>かけ算とわり算の符号</h4>
-<div class="point"><p>負の数が偶数個なら答えは正、奇数個なら負になる。符号を先に決めてから、絶対値どうしを計算する。</p></div>
+<div class="point"><ul>
+<li>かけ算・わり算では、負の数が偶数個なら答えは正、奇数個なら負になる。</li>
+<li>符号を先に決めてから、絶対値どうしを計算する。</li>
+<li>わり算も符号の決まり方は同じ。$\div a$ は $\times\dfrac1a$ と考えてもよい。</li>
+</ul></div>
+<p>なぜ $(-)\times(-)$ が正になるのでしょうか。$(-3)\times3=-9$、$(-3)\times2=-6$、$(-3)\times1=-3$、$(-3)\times0=0$ と、かける数が1ずつ減ると答えは $3$ ずつ増えます。この並びを続けると $(-3)\times(-1)=3$ になります。</p>
+<div class="ex" data-answer="42"><p class="q">$(-6)\times(-7)$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>負の数が2個（偶数個）なので答えは正。$6\times7=42$ です。答えは $42$。</div></details></div>
+<div class="ex" data-answer="24"><p class="q">$(-2)\times3\times(-4)$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>負の数が2個なので答えは正。$2\times3\times4=24$ です。答えは $24$。</div></details></div>
+<div class="ex" data-answer="4|-3"><p class="q">$(-36)\div(-9)$ と $(-18)\div6$ をそれぞれ計算しなさい。（「,」で区切って2つ答える）</p>
+<details><summary>答えを見る</summary><div>$(-36)\div(-9)$ は負が2個なので正で $4$。$(-18)\div6$ は負が1個なので負で $-3$ です。答えは $4$ と $-3$。</div></details></div>
+<h5>注意：累乗の符号</h5>
 <p>累乗は何を何回かけるかに注意します。$-3^2$ は $3$ を2回かけてマイナスをつけるので $-9$、$(-3)^2$ は $-3$ を2回かけるので $9$ です。</p>
-<div class="ex"><p class="q">$(-2)\times 3\times(-4)$ と $-2^4$ をそれぞれ計算しなさい。</p>
-<details><summary>答えを見る</summary><div>負が2個なので正、$2\times3\times4=24$。$-2^4=-(2\times2\times2\times2)=-16$。</div></details></div>
+<div class="ex" data-answer="-16|16"><p class="q">$-2^4$ と $(-2)^4$ をそれぞれ計算しなさい。（「,」で区切って2つ答える）</p>
+<details><summary>答えを見る</summary><div>$-2^4=-(2\times2\times2\times2)=-16$。$(-2)^4$ は $-2$ を4回かけるので負が4個（偶数個）となり $16$ です。答えは $-16$ と $16$。</div></details></div>
 </article>
 
 <article class="item">
 <h4><span class="no">3</span>計算の順序</h4>
 <div class="point"><p>累乗とかっこの中 → かけ算・わり算 → たし算・ひき算 の順に計算する。</p></div>
-<div class="ex"><p class="q">$8-(-2)^3\div4$ を計算しなさい。</p>
-<details><summary>答えを見る</summary><div>$(-2)^3=-8$、$-8\div4=-2$、$8-(-2)=10$。</div></details></div>
+<div class="ex" data-answer="10"><p class="q">$8-(-2)^3\div4$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>$(-2)^3=-8$。次に $-8\div4=-2$。最後に $8-(-2)=10$ です。答えは $10$。</div></details></div>
+<div class="ex" data-answer="-9"><p class="q">$12\div(-4)+2\times(-3)$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>先にかけ算・わり算をします。$12\div(-4)=-3$、$2\times(-3)=-6$。たして $-3+(-6)=-9$ です。答えは $-9$。</div></details></div>
+<div class="ex" data-answer="20"><p class="q">$(-3)^2\times2-10\div(-5)$ を計算しなさい。</p>
+<details><summary>答えを見る</summary><div>$(-3)^2=9$ なので $9\times2=18$。$10\div(-5)=-2$ です。$18-(-2)=20$。答えは $20$。</div></details></div>
 </article>
 
 <article class="item">
 <h4><span class="no">4</span>素因数分解</h4>
-<div class="point"><p>自然数を素数だけのかけ算で表す。小さい素数 $2,3,5,7,\dots$ で順にわっていく。</p></div>
+<div class="point"><p>自然数を素数だけのかけ算で表す。小さい素数 $2,3,5,7,\dots$ で順にわっていく。同じ素数は累乗でまとめる。</p></div>
 <p>ある数にかけて平方数にしたいとき、素因数分解して指数が奇数の素数を探すと速く解けます。</p>
-<div class="ex"><p class="q">$84$ を素因数分解しなさい。また、$84$ にできるだけ小さい自然数をかけてある数の2乗にするには、何をかければよいか。</p>
-<details><summary>答えを見る</summary><div>$84=2^2\times3\times7$。指数が1の $3$ と $7$ をそろえればよいので $3\times7=21$ をかける。$84\times21=1764=42^2$。</div></details></div>
+<div class="ex" data-answer="2^2*3*5"><p class="q">$60$ を素因数分解しなさい。（累乗を使って、例：2^2*3 の形で答える）</p>
+<details><summary>答えを見る</summary><div>$60\div2=30$、$30\div2=15$、$15\div3=5$ とわっていきます。$60=2^2\times3\times5$ です。</div></details></div>
+<div class="ex" data-answer="2^2*3*7"><p class="q">$84$ を素因数分解しなさい。（累乗を使って答える）</p>
+<details><summary>答えを見る</summary><div>$84\div2=42$、$42\div2=21$、$21\div3=7$。$84=2^2\times3\times7$ です。</div></details></div>
+<div class="ex" data-answer="21"><p class="q">$84$ にできるだけ小さい自然数をかけて、ある数の2乗にするには、何をかければよいですか。</p>
+<details><summary>答えを見る</summary><div>$84=2^2\times3\times7$。指数が1の $3$ と $7$ をそろえればよいので $3\times7=21$ をかけます。$84\times21=1764=42^2$。答えは $21$。</div></details></div>
 </article>
 </section>
 
@@ -925,6 +950,6 @@ $$AB:AC=BD:DC$$</div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="app.js?v=20261212-review2"></script>
+<script defer src="app.js?v=20261217-answers"></script>
 </body>
 </html>

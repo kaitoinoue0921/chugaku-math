@@ -40,7 +40,8 @@
           unit: unit,
           gradeTitle: grade.querySelector('h2').textContent,
           unitTitle: unit.querySelector('h3').textContent,
-          title: el.querySelector('h4') ? el.querySelector('h4').textContent.trim() : '項目',
+          title: el.querySelector('h4') ? el.querySelector('h4').textContent.trim().replace(/^\d+\s*/, '') : '項目',
+          no: el.querySelector('h4 .no') ? el.querySelector('h4 .no').textContent.trim() : String(itemIndex + 1),
           text: ''
         };
         entry.text = normalize(entry.gradeTitle + ' ' + entry.unitTitle + ' ' + entry.title + ' ' + el.textContent);
@@ -54,7 +55,11 @@
         link.setAttribute('data-item-id', id);
         var label = document.createElement('span');
         label.className = 'toc-item-label';
-        label.textContent = entry.title;
+        var noEl = document.createElement('span');
+        noEl.className = 'toc-item-no';
+        noEl.textContent = entry.no;
+        label.appendChild(noEl);
+        label.appendChild(document.createTextNode(entry.title));
         var status = document.createElement('span');
         status.className = 'toc-item-status';
         status.setAttribute('aria-hidden', 'true');
@@ -158,10 +163,82 @@
     var addButton = ex.querySelector('.question-mark-wrong');
     var solvedButton = ex.querySelector('.question-mark-solved');
     if (!status || !addButton || !solvedButton) return;
-    status.textContent = isWrong ? '復習対象に登録済み' : '未登録';
+    status.textContent = isWrong ? '復習対象に登録済み' : '';
     addButton.disabled = isWrong;
     addButton.textContent = isWrong ? '復習対象 ✓' : '間違えた';
     solvedButton.hidden = !isWrong;
+  }
+
+
+  function normAnswer(value) {
+    var t = String(value)
+      .replace(/[！-～]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/[−–—ー‐‑]/g, '-')
+      .replace(/²/g, '^2').replace(/³/g, '^3')
+      .replace(/[×x・⋅]/gi, '*')
+      .replace(/\s+/g, '');
+    t = t.replace(/^\+/, '').replace(/^-0$/, '0');
+    if (t.indexOf('*') !== -1) t = t.split('*').sort().join('*');
+    return t;
+  }
+
+  function checkAnswer(input, expected) {
+    var want = expected.split('|').map(normAnswer);
+    var got = String(input).replace(/[，、]/g, ',').replace(/と/g, ',').split(',').filter(function (x) { return x.trim() !== ''; }).map(normAnswer);
+    if (got.length !== want.length) return false;
+    return want.every(function (w, i) { return w === got[i]; });
+  }
+
+  function attachAnswerCheck(ex, item, exampleIndex, key) {
+    var expected = ex.dataset.answer;
+    if (!expected || ex.querySelector('.answer-check')) return;
+    var parts = expected.split('|').length;
+    var form = document.createElement('form');
+    form.className = 'answer-check';
+    form.setAttribute('autocomplete', 'off');
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'answer-check-input';
+    input.setAttribute('aria-label', '答えを入力');
+    input.setAttribute('inputmode', 'text');
+    input.placeholder = parts > 1 ? '答えを' + parts + 'つ、「,」で区切って入力' : '答えを入力（分数は 1/2、累乗は 2^2）';
+    var button = document.createElement('button');
+    button.type = 'submit';
+    button.className = 'answer-check-submit';
+    button.textContent = '答え合わせ';
+    var result = document.createElement('p');
+    result.className = 'answer-check-result';
+    result.setAttribute('role', 'status');
+    form.appendChild(input);
+    form.appendChild(button);
+    var q = ex.querySelector('.q');
+    if (q && q.nextSibling) ex.insertBefore(form, q.nextSibling); else ex.appendChild(form);
+    ex.insertBefore(result, form.nextSibling);
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!input.value.trim()) return;
+      if (checkAnswer(input.value, expected)) {
+        result.textContent = '正解！';
+        result.className = 'answer-check-result is-correct';
+        var at = wrongExamples.indexOf(key);
+        if (at !== -1) {
+          wrongExamples.splice(at, 1);
+          writeSet('math-learning-wrong-examples-v1', wrongExamples);
+          result.textContent = '正解！ 復習対象から外しました。';
+        }
+        updateQuestionFeedback(ex, key);
+        updateProgress();
+      } else {
+        result.textContent = 'おしい。もう一度考えるか、「解説を段階表示」で確認しましょう。（復習対象に登録しました）';
+        result.className = 'answer-check-result is-wrong';
+        if (!has(wrongExamples, key)) {
+          wrongExamples.push(key);
+          writeSet('math-learning-wrong-examples-v1', wrongExamples);
+        }
+        updateQuestionFeedback(ex, key);
+        updateProgress();
+      }
+    });
   }
 
   function attachQuestionActions(ex, item, exampleIndex) {
@@ -202,6 +279,7 @@
     row.appendChild(solvedButton);
     ex.appendChild(row);
     updateQuestionFeedback(ex, key);
+    attachAnswerCheck(ex, item, exampleIndex, key);
   }
 
   var validQuestionKeys = [];
@@ -723,11 +801,11 @@
       var answer = details.querySelector('div');
       if (!summary || !answer) return;
 
-      var parts = answer.innerHTML.split(/([、。])/);
+      var parts = answer.innerHTML.split(/(。)/);
       var chunks = [];
       var pending = '';
       parts.forEach(function (part) {
-        if (part === '、' || part === '。') {
+        if (part === '。') {
           pending += part;
           if (pending.replace(/<[^>]*>/g, '').trim()) chunks.push(pending);
           pending = '';
