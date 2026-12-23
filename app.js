@@ -1063,6 +1063,7 @@
 
   function renderWrongReviewPanel() {
     reviewMode = true;
+    setPage('');
     currentIndex = -1;
     lessonBody.innerHTML = '';
     breadcrumb.textContent = '間違えた問題の復習';
@@ -1123,6 +1124,7 @@
   function render(index, updateHash) {
     if (index < 0 || index >= items.length) return;
     reviewMode = false;
+    setPage('');
     currentIndex = index;
     lastNormalIndex = index;
     updateWrongReviewButton();
@@ -1165,7 +1167,83 @@
     }
   }
 
+  // ---- 「公式一覧」「数学とは何か」（どの単元にも入らないページ） ----
+  var pageId = '';
+  function findPage(id) {
+    return id ? source.querySelector('#pages [data-page="' + id.replace(/[^a-z]/g, '') + '"]') : null;
+  }
+  function setPage(id) {
+    pageId = id;
+    lessonView.classList.toggle('is-page', !!id);
+    document.querySelectorAll('.page-nav a').forEach(function (link) {
+      var on = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+    });
+  }
+  function renderPage(id) {
+    var page = findPage(id);
+    if (!page) return;
+    reviewMode = false;
+    currentIndex = -1;
+    updateWrongReviewButton();
+    setPage(id);
+    var card = page.cloneNode(true);
+    lessonBody.innerHTML = '';
+    lessonBody.appendChild(card);
+    breadcrumb.textContent = 'まとめ';
+    positionEl.textContent = '';
+    prevButton.disabled = true;
+    nextButton.disabled = true;
+    items.forEach(function (entry) {
+      entry.link.classList.remove('is-active');
+      entry.link.removeAttribute('aria-current');
+    });
+    updateLessonActions();
+    updateAnswerToggle();
+    var hide = card.querySelector('.f-hide');
+    if (!hide) return;
+    var cells = Array.prototype.slice.call(card.querySelectorAll('.f-eq'));
+    function cover(cell, on) {
+      cell.classList.toggle('is-hidden', on);
+      if (on) {
+        cell.setAttribute('role', 'button');
+        cell.setAttribute('tabindex', '0');
+        cell.setAttribute('aria-label', '式を見る');
+      } else {
+        ['role', 'tabindex', 'aria-label'].forEach(function (name) { cell.removeAttribute(name); });
+      }
+    }
+    hide.addEventListener('click', function () {
+      var on = hide.getAttribute('aria-pressed') !== 'true';
+      hide.setAttribute('aria-pressed', String(on));
+      hide.textContent = on ? '式をすべて表示する' : '式をかくして思い出す';
+      cells.forEach(function (cell) { cover(cell, on); });
+    });
+    cells.forEach(function (cell) {
+      function reveal(event) {
+        if (!cell.classList.contains('is-hidden')) return;
+        if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        cover(cell, false);
+      }
+      cell.addEventListener('click', reveal);
+      cell.addEventListener('keydown', reveal);
+    });
+    card.querySelectorAll('.f-jump').forEach(function (button) {
+      button.addEventListener('click', function () {
+        card.querySelector('[data-group="' + button.dataset.jump + '"]').scrollIntoView({ block: 'start' });
+      });
+    });
+  }
+  // 本文の途中から別のページへ移ったときは、先頭を見せる。
+  function showTop() {
+    var content = document.querySelector('.content');
+    if (content.getBoundingClientRect().top < 0 || narrow.matches) content.scrollIntoView({ block: 'start' });
+  }
+
   function showNoResults() {
+    setPage('');
     reviewMode = false;
     currentIndex = -1;
     updateWrongReviewButton();
@@ -1325,10 +1403,12 @@
     return index;
   }
   window.addEventListener('hashchange', function () {
+    if (findPage(location.hash.slice(1))) { renderPage(location.hash.slice(1)); showTop(); return; }
     var index = indexFromHash();
     if (index === -1 || (index === currentIndex && !reviewMode)) return;
     if (visibleItems.indexOf(items[index]) === -1) { qEl.value = ''; filter(); }
     render(index, false);
+    showTop();
   });
 
   // ダークモード。初回はOS設定に合わせ、その後は本人の選択を保持する。
@@ -1365,6 +1445,7 @@
     try { localStorage.setItem('math-learning-mode-v1', studyMode ? 'study' : 'dict'); } catch (error) { /* ignore */ }
     applyMode();
     reviewMode = false;
+    if (pageId) return;
     render(currentIndex >= 0 ? currentIndex : lastNormalIndex, false);
   });
   applyMode();
@@ -1372,4 +1453,5 @@
   var initialIndex = indexFromHash();
   if (initialIndex === -1) initialIndex = 0;
   render(initialIndex, false);
+  if (findPage(location.hash.slice(1))) renderPage(location.hash.slice(1));
 })();

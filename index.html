@@ -6,7 +6,7 @@
 <title>中学数学 公式と要点</title>
 <meta name="description" content="中1から中3までの数学の公式と要点を、左右2ペインで項目ごとに学習。公式・図解・例題・入試型の問題をまとめて確認できます。">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="style.css?v=20261223-test">
+<link rel="stylesheet" href="style.css?v=20261223-pages">
 </head>
 <body>
 <header class="top">
@@ -27,6 +27,7 @@
   <input type="search" id="q" placeholder="項目をさがす（例：三平方　比例　因数分解）" autocomplete="off" aria-label="項目をさがす">
   <p class="search-count" id="q-count" aria-live="polite" hidden></p>
 </div>
+<nav class="page-nav" aria-label="まとめのページ"><a href="#formulas">公式一覧</a><a href="#about">数学とは何か</a></nav>
 <button type="button" class="wrong-review-toggle" id="wrong-review-toggle">間違えた問題を復習（0）</button>
 
 <button type="button" class="toc-toggle" id="toggle-toc" aria-expanded="true">目次を閉じる</button>
@@ -34,8 +35,10 @@
 </aside>
 
 <div class="content">
-<details class="news"><summary><b>NEW</b> 新しい情報<span>2026-12-23　確認テストを追加、入試型の問題を110問に</span></summary>
+<details class="news"><summary><b>NEW</b> 新しい情報<span>2026-12-23　「公式一覧」と「数学とは何か」を追加</span></summary>
 <ul>
+<li><time>2026-12-23</time><a href="#formulas">公式一覧</a>を追加。49の公式を、成り立つ理由と並べて見られます。式をかくして思い出す練習もできます。</li>
+<li><time>2026-12-23</time><a href="#about">数学とは何か</a>のページを追加しました。</li>
 <li><time>2026-12-23</time>全22単元の終わりに「確認テスト」を追加。単元の中から問題を混ぜて出し、「まだ」にした問題は次のテストで先に出ます。</li>
 <li><time>2026-12-23</time>入試型の問題を各単元3問から5問に増やしました（合計110問）。</li>
 <li><time>2026-12-23</time>「まだ」の問題が、辞書モードでも左の「間違えた問題を復習」にまとまるようにしました。</li>
@@ -44,6 +47,134 @@
 <div class="content-toolbar"><button type="button" id="toggle-answers" aria-pressed="false">答えを全部開く</button><div class="lesson-stepper"><button type="button" id="prev-item" disabled>← 前へ</button><span id="lesson-position">1 / 1</span><button type="button" id="next-item" disabled>次へ →</button></div></div>
 <section id="lesson-view" aria-live="polite"><p class="lesson-placeholder">左側から学習したい項目を選択してください。</p></section>
 <div id="content-source" hidden>
+<div id="pages">
+<article class="item page" data-page="formulas"><h4>公式一覧</h4>
+<p class="page-lead">式の右にあるのは「なぜ成り立つか」です。名前を押すと、図と例題のあるページが開きます。</p>
+<div class="f-tools"><button type="button" class="f-hide" aria-pressed="false">式をかくして思い出す</button><button type="button" class="f-jump" data-jump="0">数と式</button><button type="button" class="f-jump" data-jump="1">方程式</button><button type="button" class="f-jump" data-jump="2">関数</button><button type="button" class="f-jump" data-jump="3">長さ・面積・体積</button><button type="button" class="f-jump" data-jump="4">角・比・図形の性質</button><button type="button" class="f-jump" data-jump="5">データ・確率</button></div>
+<section class="f-group" data-group="0"><h5>数と式</h5>
+<div class="f-row"><a href="#lesson-g1-u-moji-3">分配法則<small>中1</small></a><div class="f-eq"><span class="f-body">$a(b+c)=ab+ac$</span></div><p>縦 $a$、横 $b+c$ の長方形を2つに分けた面積。展開と因数分解の出発点。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-hoteishiki1-3">等しい比<small>中1</small></a><div class="f-eq"><span class="f-body">$a:b=c:d\ \Rightarrow\ ad=bc$</span></div><p>$\dfrac ab=\dfrac cd$ の両辺に $bd$ をかけただけ。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-shiki2-5">整数の表し方<small>中2</small></a><div class="f-eq"><span class="f-body">偶数 $2n$、奇数 $2n+1$、2けた $10a+b$</span></div><p>$n$ は整数。数の性質を「式の形」で示すための準備。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-tenkai-1">乗法公式①<small>中3</small></a><div class="f-eq"><span class="f-body">$(x+a)(x+b)=x^2+(a+b)x+ab$</span></div><p>分配法則を2回使った結果。まん中は和、最後は積。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-tenkai-1">乗法公式②<small>中3</small></a><div class="f-eq"><span class="f-body">$(a\pm b)^2=a^2\pm2ab+b^2$</span></div><p>$(a+b)^2$ は、$ab$ が2回出るので $2ab$ を忘れない。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-tenkai-1">乗法公式③<small>中3</small></a><div class="f-eq"><span class="f-body">$(a+b)(a-b)=a^2-b^2$</span></div><p>$+ab$ と $-ab$ が打ち消し合う。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-tenkai-2">因数分解<small>中3</small></a><div class="f-eq"><span class="f-body">$x^2+px+q=(x+a)(x+b)$</span></div><p>たして $p$、かけて $q$ になる2数をさがす。乗法公式①の逆。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-heihoukon-2">根号の積<small>中3</small></a><div class="f-eq"><span class="f-body">$\sqrt a\times\sqrt b=\sqrt{ab}$</span></div><p>2乗するとどちらも $ab$ になる正の数。たし算では成り立たない。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-heihoukon-2">根号の外に出す<small>中3</small></a><div class="f-eq"><span class="f-body">$\sqrt{a^2b}=a\sqrt b$</span></div><p>$a&gt;0$ のとき。2乗の数だけが外に出られる。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-heihoukon-3">有理化<small>中3</small></a><div class="f-eq"><span class="f-body">$\dfrac{a}{\sqrt b}=\dfrac{a\sqrt b}{b}$</span></div><p>分母と分子に $\sqrt b$ をかける。1をかけるのと同じなので値は変わらない。</p></div>
+</section>
+<section class="f-group" data-group="1"><h5>方程式</h5>
+<div class="f-row"><a href="#lesson-g1-u-hoteishiki1-1">一次方程式<small>中1</small></a><div class="f-eq"><span class="f-body">$ax=b\ \Rightarrow\ x=\dfrac ba$</span></div><p>$a$ は0でない数。両辺に同じことをしても等しいまま、という性質だけで解ける。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-niji-1">因数分解で解く<small>中3</small></a><div class="f-eq"><span class="f-body">$AB=0\ \Rightarrow\ A=0$ または $B=0$</span></div><p>かけて0になるのは、どちらかが0のときだけ。右辺が0の形にしてから使う。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-niji-2">平方根で解く<small>中3</small></a><div class="f-eq"><span class="f-body">$(x+p)^2=q\ \Rightarrow\ x=-p\pm\sqrt q$</span></div><p>2乗して $q$ になる数は $\pm\sqrt q$ の2つ（$q&gt;0$ のとき）。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-niji-3">解の公式<small>中3</small></a><div class="f-eq"><span class="f-body">$x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$</span></div><p>$ax^2+bx+c=0$ を「平方根で解く」の形に変形した結果。因数分解できないときに使う。</p></div>
+</section>
+<section class="f-group" data-group="2"><h5>関数</h5>
+<div class="f-row"><a href="#lesson-g1-u-hirei-1">比例<small>中1</small></a><div class="f-eq"><span class="f-body">$y=ax$</span></div><p>$\dfrac yx$ がいつも $a$。原点を通る直線。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-hirei-2">反比例<small>中1</small></a><div class="f-eq"><span class="f-body">$y=\dfrac ax$</span></div><p>積 $xy$ がいつも $a$。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-ichiji-1">一次関数<small>中2</small></a><div class="f-eq"><span class="f-body">$y=ax+b$</span></div><p>比例のグラフを上下に $b$ だけずらした直線。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-ichiji-1">変化の割合<small>中2</small></a><div class="f-eq"><span class="f-body">$\dfrac{y\text{ の増加量}}{x\text{ の増加量}}$</span></div><p>$x$ が1ふえたときの $y$ のふえ方。一次関数ではいつも傾き $a$。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-ichiji-2">2点を通る直線の傾き<small>中2</small></a><div class="f-eq"><span class="f-body">$a=\dfrac{y_2-y_1}{x_2-x_1}$</span></div><p>変化の割合を、2点の座標で書いたもの。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-nijou-1">2乗に比例する関数<small>中3</small></a><div class="f-eq"><span class="f-body">$y=ax^2$</span></div><p>原点が頂点の放物線。$x$ が2倍になると $y$ は4倍。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-nijou-2">$y=ax^2$ の変化の割合<small>中3</small></a><div class="f-eq"><span class="f-body">$a(p+q)$</span></div><p>$x$ が $p$ から $q$ まで。$aq^2-ap^2=a(q+p)(q-p)$ を $q-p$ でわる。</p></div>
+</section>
+<section class="f-group" data-group="3"><h5>長さ・面積・体積</h5>
+<div class="f-row"><a href="#lesson-g1-u-heimen-3">おうぎ形の弧<small>中1</small></a><div class="f-eq"><span class="f-body">$\ell=2\pi r\times\dfrac{a}{360}$</span></div><p>円周のうち、中心角の割合の分だけ。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-heimen-3">おうぎ形の面積<small>中1</small></a><div class="f-eq"><span class="f-body">$S=\pi r^2\times\dfrac{a}{360}=\dfrac12\ell r$</span></div><p>円の面積のうち、中心角の割合の分だけ。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-kukan-1">柱体の体積<small>中1</small></a><div class="f-eq"><span class="f-body">$V=Sh$</span></div><p>同じ底面を高さの分だけ積み重ねる。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-kukan-1">錐体の体積<small>中1</small></a><div class="f-eq"><span class="f-body">$V=\dfrac13Sh$</span></div><p>同じ底面と高さの柱体の $\dfrac13$。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-kukan-2">円錐の側面積<small>中1</small></a><div class="f-eq"><span class="f-body">$\pi\times\text{母線}\times\text{底面の半径}$</span></div><p>側面はおうぎ形で、その弧の長さは底面の円周と同じ。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-kukan-2">円錐の展開図の中心角<small>中1</small></a><div class="f-eq"><span class="f-body">$360^\circ\times\dfrac{\text{底面の半径}}{\text{母線}}$</span></div><p>弧の長さと円周の比が、半径の比と同じになる。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-kukan-3">球の体積<small>中1</small></a><div class="f-eq"><span class="f-body">$V=\dfrac43\pi r^3$</span></div><p>ぴったり入る円柱の体積の $\dfrac23$。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-kukan-3">球の表面積<small>中1</small></a><div class="f-eq"><span class="f-body">$S=4\pi r^2$</span></div><p>同じ半径の円の面積の、ちょうど4つ分。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-sanheihou-1">三平方の定理<small>中3</small></a><div class="f-eq"><span class="f-body">$a^2+b^2=c^2$</span></div><p>$c$ は斜辺。直角三角形の3辺を結ぶ、長さの計算の中心。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-sanheihou-2">直角二等辺三角形の比<small>中3</small></a><div class="f-eq"><span class="f-body">$1:1:\sqrt2$</span></div><p>正方形を対角線で半分にした形。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-sanheihou-2">30°・60°・90° の比<small>中3</small></a><div class="f-eq"><span class="f-body">$1:\sqrt3:2$</span></div><p>正三角形を半分にした形。2が斜辺。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-sanheihou-3">2点間の距離<small>中3</small></a><div class="f-eq"><span class="f-body">$\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$</span></div><p>横の差と縦の差を2辺とする直角三角形の斜辺。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-sanheihou-4">直方体の対角線<small>中3</small></a><div class="f-eq"><span class="f-body">$\sqrt{a^2+b^2+c^2}$</span></div><p>三平方の定理を2回使った結果。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-sanheihou-6">弦の長さ<small>中3</small></a><div class="f-eq"><span class="f-body">$2\sqrt{r^2-d^2}$</span></div><p>$d$ は中心から弦までの距離。中心からの垂線が弦を二等分する。</p></div>
+</section>
+<section class="f-group" data-group="4"><h5>角・比・図形の性質</h5>
+<div class="f-row"><a href="#lesson-g2-u-heikou-2">三角形の外角<small>中2</small></a><div class="f-eq"><span class="f-body">$\angle\text{外角}=\angle A+\angle B$</span></div><p>となり合わない2つの内角の和。平行線の錯角と同位角でわかる。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-heikou-3">多角形の内角の和<small>中2</small></a><div class="f-eq"><span class="f-body">$180^\circ\times(n-2)$</span></div><p>1つの頂点から対角線をひくと、三角形が $n-2$ 個できる。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-heikou-3">多角形の外角の和<small>中2</small></a><div class="f-eq"><span class="f-body">$360^\circ$</span></div><p>何角形でも同じ。1周すると、向きがちょうど1回転する。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-souji-2">平行線と線分の比<small>中3</small></a><div class="f-eq"><span class="f-body">$AD:AB=AE:AC$<br>$=DE:BC$</span></div><p>$DE\parallel BC$ のとき、△ADEと△ABCが相似になる。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-souji-3">中点連結定理<small>中3</small></a><div class="f-eq"><span class="f-body">$MN\parallel BC,\ MN=\dfrac12BC$</span></div><p>平行線と線分の比で、相似比が $1:2$ の場合。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-souji-4">角の二等分線と比<small>中3</small></a><div class="f-eq"><span class="f-body">$AB:AC=BD:DC$</span></div><p>Cを通りADに平行な線をひくと、二等辺三角形が現れる。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-souji-5">面積比・体積比<small>中3</small></a><div class="f-eq"><span class="f-body">$m^2:n^2$、$m^3:n^3$</span></div><p>相似比 $m:n$ のとき。面積は2方向、体積は3方向にのびる。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-en-1">円周角の定理<small>中3</small></a><div class="f-eq"><span class="f-body">$\text{円周角}=\dfrac12\times\text{中心角}$</span></div><p>半径がつくる二等辺三角形と外角の性質でわかる。直径なら $90^\circ$。</p></div>
+<div class="f-row"><a href="#lesson-g3-u-en-3">接線<small>中3</small></a><div class="f-eq"><span class="f-body">$PA=PB,\ OA\perp PA$</span></div><p>△PAOと△PBOが、斜辺と他の1辺で合同になる。</p></div>
+</section>
+<section class="f-group" data-group="5"><h5>データ・確率</h5>
+<div class="f-row"><a href="#lesson-g1-u-data1-1">相対度数<small>中1</small></a><div class="f-eq"><span class="f-body">$\dfrac{\text{その階級の度数}}{\text{度数の合計}}$</span></div><p>人数がちがう集団どうしを比べるための割合。</p></div>
+<div class="f-row"><a href="#lesson-g1-u-data1-2">平均値<small>中1</small></a><div class="f-eq"><span class="f-body">$\dfrac{\text{合計}}{\text{個数}}$</span></div><p>全体を平らにならした値。「合計＝平均値×個数」の形でよく使う。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-kakuritsu-1">確率<small>中2</small></a><div class="f-eq"><span class="f-body">$\dfrac{\text{起こる場合の数}}{\text{すべての場合の数}}$</span></div><p>どの場合も同じように起こるときだけ使える。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-kakuritsu-2">起こらない確率<small>中2</small></a><div class="f-eq"><span class="f-body">$1-(\text{起こる確率})$</span></div><p>「少なくとも」とあれば、反対を数える方が早いことが多い。</p></div>
+<div class="f-row"><a href="#lesson-g2-u-data2-1">四分位範囲<small>中2</small></a><div class="f-eq"><span class="f-body">$\text{第3四分位数}-\text{第1四分位数}$</span></div><p>まん中の約半分の広がり。極端な値の影響を受けにくい。</p></div>
+</section>
+</article>
+<article class="item page" data-page="about"><h4>数学とは何か</h4>
+<p class="page-lead">公式を覚える教科、と思われがちです。けれど数学の中心にあるのは「なぜ、いつでもそうなるのか」という問いです。中学で習う内容だけで、その入口まで行けます。</p>
+<section class="m-sec"><div><h5><b>1</b>「たぶん」を「必ず」に変える</h5><p>三角形の角を分度器で測ってたすと、だいたい180度になります。でも、何個測っても「次の三角形もそうだ」とは言い切れません。三角形は無限にあるからです。</p><p>平行線を1本ひくと、話が変わります。錯角が等しいので、3つの角は一直線に並びます。使ったのは「三角形であること」だけです。だから、まだ誰もかいたことのない三角形でも180度になります。</p><p>これが<strong>証明</strong>です。測るのではなく、理由で確かめます。</p><p><a href="#lesson-g2-u-heikou-2">三角形の内角と外角を見る</a></p></div><div><figure class="q-fig">
+<svg viewBox="-24 -96 210 102" width="210" role="img" aria-label="三角形の頂点を通る平行線をひくと、3つの角が一直線に並ぶ図">
+<polygon points="60.0,-90.0 0.0,0.0 162.0,0.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-18.0,-90.0 180.0,-90.0" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="18.0,-0.0 18.0,-1.1 17.9,-2.2 17.7,-3.3 17.5,-4.4 17.2,-5.4 16.8,-6.5 16.4,-7.5 15.9,-8.5 15.3,-9.5 14.7,-10.4 14.0,-11.3 13.3,-12.1 12.6,-12.9 11.7,-13.6 10.9,-14.3 10.0,-15.0" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<text x="26.5" y="-9.2" font-size="13" text-anchor="middle" fill="#2e86ab">b</text>
+<polyline points="148.5,-11.9 148.0,-11.3 147.5,-10.6 147.0,-10.0 146.6,-9.3 146.2,-8.6 145.8,-7.9 145.5,-7.1 145.2,-6.4 144.9,-5.6 144.7,-4.8 144.5,-4.0 144.3,-3.2 144.2,-2.4 144.1,-1.6 144.0,-0.8 144.0,-0.0" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="133.9" y="-5.6" font-size="13" text-anchor="middle" fill="#d1495b">c</text>
+<polyline points="50.0,-75.0 51.4,-74.2 52.8,-73.5 54.4,-72.9 55.9,-72.5 57.5,-72.2 59.1,-72.0 60.7,-72.0 62.3,-72.2 63.9,-72.4 65.5,-72.9 67.0,-73.4 68.5,-74.1 69.8,-74.9 71.2,-75.9 72.4,-76.9 73.5,-78.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="64.1" y="-53.3" font-size="13" text-anchor="middle" fill="currentColor">a</text>
+<polyline points="42.0,-90.0 42.0,-88.9 42.1,-87.8 42.3,-86.7 42.5,-85.6 42.8,-84.6 43.2,-83.5 43.6,-82.5 44.1,-81.5 44.7,-80.5 45.3,-79.6 46.0,-78.7 46.7,-77.9 47.4,-77.1 48.3,-76.4 49.1,-75.7 50.0,-75.0" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<text x="33.5" y="-70.8" font-size="13" text-anchor="middle" fill="#2e86ab">b</text>
+<polyline points="73.5,-78.1 74.0,-78.7 74.5,-79.4 75.0,-80.0 75.4,-80.7 75.8,-81.4 76.2,-82.1 76.5,-82.9 76.8,-83.6 77.1,-84.4 77.3,-85.2 77.5,-86.0 77.7,-86.8 77.8,-87.6 77.9,-88.4 78.0,-89.2 78.0,-90.0" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="88.1" y="-74.4" font-size="13" text-anchor="middle" fill="#d1495b">c</text>
+</svg>
+<figcaption>平行線をひくと、角 b と角 c が上に移る</figcaption>
+</figure><div class="m-try"><p><b>考えてみる</b>四角形の内角の和が360度になる理由を、三角形を使って説明できますか。</p><details><summary>答えを見る</summary><div>対角線を1本ひくと、三角形が2つになります。4つの角の合計は、2つの三角形の角の合計と同じなので $180^\circ\times2=360^\circ$ です。どんな四角形でも、三角形2つに分ける対角線がひけます。</div></details></div></div></section>
+<section class="m-sec"><div><h5><b>2</b>少ない出発点から、つながっていく</h5><p>公式はばらばらに見えますが、前のものから次のものが生まれています。忘れたときは、1つ前にもどれば自分で作り直せます。</p><p>矢印の図は、そのつながりの一部です。中3の解の公式も、もとをたどると中1の分配法則に着きます。</p></div><div><p class="m-cap">式の道すじ</p><p class="m-chain"><a href="#lesson-g1-u-moji-3">分配法則</a><span>→</span><a href="#lesson-g3-u-tenkai-1">乗法公式</a><span>→</span><a href="#lesson-g3-u-niji-2">平方根で解く</a><span>→</span><a href="#lesson-g3-u-niji-3">解の公式</a></p><p class="m-cap">図形の道すじ</p><p class="m-chain"><a href="#lesson-g2-u-heikou-1">平行線と角</a><span>→</span><a href="#lesson-g3-u-souji-1">三角形の相似</a><span>→</span><a href="#lesson-g3-u-sanheihou-1">三平方の定理</a><span>→</span><a href="#lesson-g3-u-sanheihou-3">2点間の距離</a></p><div class="m-try"><p><b>考えてみる</b>$(a+b)^2$ の公式を忘れたら、どこにもどれば作り直せますか。</p><details><summary>答えを見る</summary><div>分配法則です。$(a+b)(a+b)=a(a+b)+b(a+b)=a^2+ab+ab+b^2=a^2+2ab+b^2$ となります。</div></details></div></div></section>
+<section class="m-sec"><div><h5><b>3</b>同じものを、ちがう姿で見る</h5><p>$(a+b)^2=a^2+2ab+b^2$ は、文字の計算でも、正方形の面積でも表せます。図で見ると、$2ab$ を忘れてはいけない理由がひと目でわかります。長方形が2枚あるからです。</p><p>方程式の解はグラフの交点になり、比例の関係は直線になります。計算で行きづまったら図に、図でわからなければ式に。姿を変えられることが、数学の強さです。</p><p><a href="#lesson-g2-u-ichiji-3">2直線の交点を見る</a></p></div><div><figure class="q-fig">
+<svg viewBox="-21 -157 162 163" width="162" role="img" aria-label="1辺がa+bの正方形を4つに分けた図">
+<polygon points="0.0,-52.0 83.2,-52.0 83.2,-135.2 0.0,-135.2" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="83.2,0.0 135.2,0.0 135.2,-52.0 83.2,-52.0" fill="#d1495b" fill-opacity="0.18" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,0.0 135.2,0.0 135.2,-135.2 0.0,-135.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="83.2,0.0 83.2,-135.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,-52.0 135.2,-52.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="41.6" y="-88.6" font-size="14" text-anchor="middle" fill="currentColor">a²</text>
+<text x="109.2" y="-21.0" font-size="14" text-anchor="middle" fill="currentColor">b²</text>
+<text x="41.6" y="-21.0" font-size="14" text-anchor="middle" fill="currentColor">ab</text>
+<text x="109.2" y="-88.6" font-size="14" text-anchor="middle" fill="currentColor">ab</text>
+<text x="41.6" y="-142.2" font-size="14" text-anchor="middle" fill="currentColor">a</text>
+<text x="109.2" y="-142.2" font-size="14" text-anchor="middle" fill="currentColor">b</text>
+<text x="-12.0" y="-88.6" font-size="14" text-anchor="middle" fill="currentColor">a</text>
+<text x="-12.0" y="-21.0" font-size="14" text-anchor="middle" fill="currentColor">b</text>
+</svg>
+<figcaption>1辺が a+b の正方形</figcaption>
+</figure><div class="m-try"><p><b>考えてみる</b>$(3+4)^2$ と $3^2+4^2$ は、どちらがどれだけ大きいですか。図のどの部分の差ですか。</p><details><summary>答えを見る</summary><div>$(3+4)^2=49$、$3^2+4^2=25$ なので、$(3+4)^2$ が24大きいです。差は、$3\times4$ の長方形2枚分です。</div></details></div></div></section>
+<section class="m-sec"><div><h5><b>4</b>手の届かないものを測る</h5><p>紀元前240年ごろ、エラトステネスは地球の大きさを計算したと伝えられています。</p><p>夏至の正午、エジプトのシエネでは太陽が真上に来ます。同じころ、北のアレクサンドリアでは、棒の影から太陽が約7.2度傾いているとわかりました。太陽の光は平行とみなせるので、錯角から、地球の中心の角も7.2度です。</p><p>使ったのは、中2の平行線と錯角、中1のおうぎ形の考え方です。地球を1周しなくても、地球の大きさは求められます。</p><p><a href="#lesson-g2-u-heikou-1">錯角を見る</a>　<a href="#lesson-g1-u-heimen-3">おうぎ形を見る</a></p></div><div><figure class="q-fig">
+<svg viewBox="-85 -245 325 271" width="325" role="img" aria-label="太陽の光が平行に届くとき、影の角と地球の中心の角が等しくなる図">
+<polyline points="119.5,-69.0 116.5,-73.9 113.4,-78.7 110.0,-83.3 106.5,-87.8 102.8,-92.1 98.8,-96.3 94.8,-100.3 90.5,-104.1 86.1,-107.8 81.6,-111.3 76.9,-114.6 72.1,-117.7 67.2,-120.6 62.1,-123.2 57.0,-125.7 51.7,-128.0 46.3,-130.0 40.9,-131.8 35.4,-133.4 29.9,-134.7 24.3,-135.9 18.6,-136.7 12.9,-137.4 7.2,-137.8 1.5,-138.0 -4.2,-137.9 -9.9,-137.6 -15.6,-137.1 -21.3,-136.3 -26.9,-135.3 -32.5,-134.1 -38.0,-132.7 -43.5,-131.0 -48.9,-129.0 -54.2,-126.9 -59.4,-124.6 -64.5,-122.0 -69.5,-119.2 -74.4,-116.2 -79.2,-113.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,0.0 0.0,-193.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,0.0 98.0,-169.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,-239.2 0.0,-193.2" fill="none" stroke="#d1a017" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="98.0,-239.2 98.0,-87.4" fill="none" stroke="#d1a017" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-34.0 1.1,-34.0 2.2,-33.9 3.3,-33.8 4.4,-33.7 5.5,-33.5 6.6,-33.3 7.7,-33.1 8.8,-32.8 9.9,-32.5 10.9,-32.2 12.0,-31.8 13.0,-31.4 14.0,-31.0 15.0,-30.5 16.0,-30.0 17.0,-29.4" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="12.9" y="-43.3" font-size="13" text-anchor="middle" fill="#d1495b">7.2°</text>
+<polyline points="98.0,-135.7 96.9,-135.7 95.8,-135.8 94.6,-135.9 93.5,-136.0 92.4,-136.2 91.3,-136.4 90.3,-136.6 89.2,-136.9 88.1,-137.2 87.1,-137.5 86.0,-137.9 85.0,-138.3 83.9,-138.7 82.9,-139.2 82.0,-139.7 81.0,-140.3" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="120.0" y="-130.2" font-size="13" text-anchor="middle" fill="#d1495b">7.2°</text>
+<circle cx="0.0" cy="-138.0" r="3.2" fill="currentColor"/>
+<circle cx="69.0" cy="-119.5" r="3.2" fill="currentColor"/>
+<text x="-34.0" y="-145.0" font-size="14" text-anchor="middle" fill="currentColor">シエネ</text>
+<text x="0.0" y="21.0" font-size="14" text-anchor="middle" fill="currentColor">地球の中心</text>
+<text x="49.0" y="-230.2" font-size="12" text-anchor="middle" fill="#a67c00">太陽の光</text>
+<text x="165.0" y="-86.5" font-size="14" text-anchor="middle" fill="currentColor">アレクサンドリア</text>
+<polyline points="74.5,-115.8 108.1,-94.2" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/>
+</svg>
+<figcaption>角は見やすいように大きくかいてある</figcaption>
+</figure><div class="m-try"><p><b>考えてみる</b>2つの町の距離を5000スタジア（昔の長さの単位）とすると、地球1周は何スタジアになりますか。</p><details><summary>答えを見る</summary><div>$360\div7.2=50$ なので、2つの町の間は地球1周の50分の1です。$5000\times50=250000$ スタジアになります。</div></details></div></div></section>
+<section class="m-sec"><div><h5><b>5</b>まだ、誰も知らないことがある</h5><p>「4以上の偶数は、すべて2つの素数の和で表せる」。1742年の手紙に出てくるこの予想は、<strong>ゴールドバッハ予想</strong>と呼ばれます。</p><p>とても大きな数まで計算機で確かめられていて、反例は見つかっていません。それでも、証明はまだありません（2026年12月時点）。どれだけ多くの例が合っていても、数学では「必ず」とは言えないからです。</p><p>問題の意味は、素数を知っていればわかります。数学は、完成したものを覚えるだけの教科ではなく、今も作られている途中です。</p><p><a href="#lesson-g1-u-seifu-4">素数と素因数分解を見る</a></p></div><div><div class="m-gold"><p>$4=2+2$</p><p>$6=3+3$</p><p>$8=3+5$</p><p>$10=3+7=5+5$</p><p>$12=5+7$</p><p>$14=3+11=7+7$</p></div><div class="m-try"><p><b>考えてみる</b>30を2つの素数の和で表す方法を、すべて見つけられますか。</p><details><summary>答えを見る</summary><div>$7+23$、$11+19$、$13+17$ の3通りです。</div></details></div></div></section>
+</article>
+</div>
 
 <!-- ===================== 中1 ===================== -->
 <section class="grade" id="g1">
@@ -3919,6 +4050,6 @@ $$AB:AC=BD:DC$$</div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="app.js?v=20261223-test"></script>
+<script defer src="app.js?v=20261223-pages"></script>
 </body>
 </html>

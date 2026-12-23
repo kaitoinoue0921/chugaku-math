@@ -808,3 +808,48 @@ html[data-mode="dict"] .wrong-review-card .question-feedback { display:flex !imp
   #lesson-body .test-list { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 }
 @media print { .news { display:none; } }
+
+/* まとめのページ（公式一覧・数学とは何か） */
+.page-nav { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 0; }
+.page-nav a { padding:9px 6px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--text); font-size:13px; font-weight:700; text-align:center; text-decoration:none; }
+.page-nav a:hover, .page-nav a.is-active { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+.news a { color:var(--accent); }
+.is-page .lesson-actions { display:none !important; }
+.page .page-lead { color:var(--muted); line-height:1.9; }
+.page h5 { font-size:18px; margin:0 0 8px; }
+.page a { color:var(--accent); }
+.f-tools { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+.f-tools button { min-height:36px; padding:5px 12px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; font-size:13px; cursor:pointer; }
+.f-tools .f-hide { border-color:var(--accent); color:var(--accent); font-weight:700; }
+.f-group { margin-top:28px; scroll-margin-top:70px; }
+.f-group h5 { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:0; }
+.f-row { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; padding:12px 0; border-bottom:1px solid var(--line); }
+.f-row > a { font-weight:700; font-size:14px; text-decoration:none; }
+.f-row > a:hover { text-decoration:underline; }
+.f-row small { margin-left:8px; font-weight:400; color:var(--muted); font-size:12px; }
+.f-eq { background:var(--point-bg); border-radius:8px; padding:10px 14px; overflow-x:auto; min-height:26px; line-height:1.7; }
+.f-eq .katex { font-size:1.1em; }
+.f-eq.is-hidden { cursor:pointer; position:relative; border:1px dashed var(--muted); }
+.f-eq.is-hidden .f-body { visibility:hidden; }
+.f-eq.is-hidden::after { content:"押すと式が出ます"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; }
+#lesson-body .f-row p { margin:0; font-size:14px; line-height:1.8; color:var(--muted); }
+@container (min-width: 700px) {
+  .f-row { grid-template-columns:150px minmax(0,1.35fr) minmax(0,1fr); gap:18px; align-items:center; }
+  .f-row small { display:block; margin:2px 0 0; }
+}
+.m-sec { display:grid; grid-template-columns:minmax(0,1fr); gap:8px 36px; padding:26px 0; border-top:1px solid var(--line); margin-top:18px; }
+.m-sec + .m-sec { margin-top:0; }
+.m-sec h5 { font-size:20px; display:flex; gap:12px; align-items:baseline; }
+.m-sec h5 b { color:var(--accent); font-size:26px; }
+.m-sec p { line-height:1.95; margin:10px 0; }
+@container (min-width: 760px) { .m-sec { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }
+.m-chain { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.m-chain a { padding:6px 12px; border:1px solid var(--accent); border-radius:8px; text-decoration:none; font-size:14px; }
+.m-chain span { color:var(--muted); }
+.m-sec .m-cap { margin:12px 0 0; font-size:13px; color:var(--muted); }
+.m-try { background:var(--point-bg); border-radius:10px; padding:6px 16px 14px; margin-top:16px; }
+.m-try b { color:var(--accent); margin-right:10px; }
+.m-try summary { cursor:pointer; color:var(--accent); font-size:14px; }
+.m-try details > div { padding-top:8px; line-height:1.9; }
+.m-gold { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
+.m-gold p { margin:0; padding:8px 0; border-bottom:1px solid var(--line); }
