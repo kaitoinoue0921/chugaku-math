@@ -754,3 +754,28 @@ html[data-mode="dict"] .toc-item-status,
 html[data-mode="dict"] .answer-check,
 html[data-mode="dict"] .answer-check-result,
 html[data-mode="dict"] .question-feedback { display:none !important; }
+
+/* 2026-12-23 見分け方・問題の種類・図・できたチェック・左右表示 */
+.item .cue { background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:9px 14px; font-size:15px; }
+.item .cue::before { content:"こう見分ける　"; color:var(--accent); font-weight:700; }
+.ex[data-kind="標準"] .q::before { content:"標準　"; }
+.ex[data-kind="ひっかけ"] .q::before { content:"ひっかけ　"; color:#9a6212; }
+.ex[data-kind="入試型"] .q::before { content:"入試型　"; color:#c0392b; }
+:root[data-theme="dark"] .ex[data-kind="ひっかけ"] .q::before { color:#e0b050; }
+:root[data-theme="dark"] .ex[data-kind="入試型"] .q::before { color:#f08a7c; }
+.q-fig { margin:12px 0; }
+.solved-check { float:right; display:inline-flex; align-items:center; gap:5px; margin:3px 0 4px 12px; font-size:12px; color:var(--muted); cursor:pointer; }
+.solved-check input { width:18px; height:18px; margin:0; accent-color:var(--accent); cursor:pointer; }
+.ex.is-solved .solved-check { color:var(--accent); font-weight:700; }
+#lesson-body .item .lesson-read > p { margin:13px 0; }
+#lesson-body .lesson-solve > .ex:first-child { margin-top:16px; }
+#lesson-view { container-type:inline-size; }
+@container (min-width: 900px) {
+  #lesson-body .item.is-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start; }
+  #lesson-body .is-split .lesson-read { position:sticky; top:76px; max-height:calc(100vh - 96px); overflow-y:auto; }
+  #lesson-body .is-split .lesson-solve > .ex:first-child { border-top:0; margin-top:0; padding-top:0; }
+}
+@media (min-width: 960px) { .content { max-width:none; } }
+#lesson-body .ex details > div { overflow-x:auto; }
+@media (max-width: 959px) { .content { scroll-margin-top:100px; } }
+@media (max-width: 600px) { #lesson-body .point .katex-display { font-size:.88em; } }

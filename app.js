@@ -8,6 +8,18 @@
   toc.appendChild(tocBody);
 
   var items = [];
+
+  // 見出しの $…$ を数式として表示する（目次・パンくず用）。
+  function setMathText(node, text) {
+    node.textContent = '';
+    String(text).split('$').forEach(function (part, index) {
+      if (!part) return;
+      var span = document.createElement('span');
+      if (index % 2 && window.katex) window.katex.render(part, span, { throwOnError: false });
+      else span.textContent = part;
+      node.appendChild(span);
+    });
+  }
   var grades = Array.prototype.slice.call(source.querySelectorAll('.grade'));
 
   // 学年・単元・各項目から、左側のナビゲーションを生成する。
@@ -27,7 +39,7 @@
       unitButton.className = 'toc-unit-toggle';
       unitButton.setAttribute('aria-expanded', 'true');
       unitButton.innerHTML = '<span></span><span class="unit-chevron" aria-hidden="true">⌄</span>';
-      unitButton.querySelector('span').textContent = unit.querySelector('h3').textContent;
+      setMathText(unitButton.querySelector('span'), unit.querySelector('h3').textContent);
 
       var list = document.createElement('ol');
       unit.querySelectorAll('.item').forEach(function (el, itemIndex) {
@@ -44,7 +56,8 @@
           no: el.querySelector('h4 .no') ? el.querySelector('h4 .no').textContent.trim() : String(itemIndex + 1),
           text: ''
         };
-        entry.text = normalize(entry.gradeTitle + ' ' + entry.unitTitle + ' ' + entry.title + ' ' + el.textContent);
+        var kinds = Array.prototype.map.call(el.querySelectorAll('.ex[data-kind]'), function (ex) { return ex.dataset.kind; }).join(' ');
+        entry.text = normalize('中' + grade.id.slice(1) + ' ' + kinds + ' ' + entry.gradeTitle + ' ' + entry.unitTitle + ' ' + entry.title + ' ' + el.textContent);
         items.push(entry);
 
         var li = document.createElement('li');
@@ -59,7 +72,9 @@
         noEl.className = 'toc-item-no';
         noEl.textContent = entry.no;
         label.appendChild(noEl);
-        label.appendChild(document.createTextNode(entry.title));
+        var titleEl = document.createElement('span');
+        setMathText(titleEl, entry.title);
+        label.appendChild(titleEl);
         var status = document.createElement('span');
         status.className = 'toc-item-status';
         status.setAttribute('aria-hidden', 'true');
@@ -182,6 +197,8 @@
   function normAnswer(value) {
     var t = String(value)
       .replace(/[！-～]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/ルート/g, '√').replace(/パイ/g, 'π')
+      .replace(/√\((\d+)\)/g, '√$1')
       .replace(/[−–—ー‐‑]/g, '-')
       .replace(/²/g, '^2').replace(/³/g, '^3')
       .replace(/[×x・⋅]/gi, '*')
@@ -191,10 +208,11 @@
     return t;
   }
 
-  function checkAnswer(input, expected) {
+  function checkAnswer(input, expected, anyOrder) {
     var want = expected.split('|').map(normAnswer);
     var got = String(input).replace(/[，、]/g, ',').replace(/と/g, ',').split(',').filter(function (x) { return x.trim() !== ''; }).map(normAnswer);
     if (got.length !== want.length) return false;
+    if (anyOrder) { want.sort(); got.sort(); }
     return want.every(function (w, i) { return w === got[i]; });
   }
 
@@ -210,7 +228,7 @@
     input.className = 'answer-check-input';
     input.setAttribute('aria-label', '答えを入力');
     input.setAttribute('inputmode', 'text');
-    input.placeholder = parts > 1 ? '答えを' + parts + 'つ、「,」で区切って入力' : '答えを入力（分数は 1/2、累乗は 2^2）';
+    input.placeholder = parts > 1 ? '答えを' + parts + 'つ、「,」で区切って入力' : (/[√π]/.test(expected) ? '答えを入力（√ は「ルート」、π は「パイ」でも可）' : '答えを入力（分数は 1/2、累乗は 2^2）');
     var button = document.createElement('button');
     button.type = 'submit';
     button.className = 'answer-check-submit';
@@ -226,7 +244,7 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!input.value.trim()) return;
-      if (checkAnswer(input.value, expected)) {
+      if (checkAnswer(input.value, expected, ex.dataset.order === 'any')) {
         result.textContent = '正解！';
         result.className = 'answer-check-result is-correct';
         var at = wrongExamples.indexOf(key);
@@ -289,6 +307,41 @@
     ex.appendChild(row);
     updateQuestionFeedback(ex, key);
     attachAnswerCheck(ex, item, exampleIndex, key);
+  }
+
+  // 1問ごとの「できた」チェック（辞書モード・学習モード共通）。
+  var solvedExamples = readSet('math-learning-solved-examples-v1');
+  function attachSolvedCheck(ex, item, exampleIndex) {
+    var key = questionKey(item, exampleIndex);
+    var label = document.createElement('label');
+    label.className = 'solved-check';
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = has(solvedExamples, key);
+    label.appendChild(box);
+    label.appendChild(document.createTextNode('できた'));
+    ex.classList.toggle('is-solved', box.checked);
+    box.addEventListener('change', function () {
+      if (has(solvedExamples, key) !== box.checked) toggleSet(solvedExamples, key);
+      writeSet('math-learning-solved-examples-v1', solvedExamples);
+      ex.classList.toggle('is-solved', box.checked);
+    });
+    ex.insertBefore(label, ex.firstChild);
+  }
+
+  // 幅が広いときに「読む」と「解く」を左右に並べるため、2つの箱に分ける。
+  function splitCard(card) {
+    var first = card.querySelector('.ex');
+    if (!first || card.classList.contains('item-exam')) return;
+    var read = document.createElement('div');
+    read.className = 'lesson-read';
+    var solve = document.createElement('div');
+    solve.className = 'lesson-solve';
+    while (card.firstChild && card.firstChild !== first) read.appendChild(card.firstChild);
+    while (card.firstChild) solve.appendChild(card.firstChild);
+    card.appendChild(read);
+    card.appendChild(solve);
+    card.classList.add('is-split');
   }
 
   var validQuestionKeys = [];
@@ -519,61 +572,40 @@
     return panel;
   }
 
-  function createStaticVisual(type) {
-    var descriptions = {
-      similar: ['相似な三角形', '対応する角が等しく、対応する辺の比が一定になります。平行線を引くと小さな三角形と大きな三角形が相似になります。'],
-      probability: ['確率の樹形図', '各段階の分かれ方を枝で表し、最後に条件に合う結果を数えます。']
-    };
-    var info = descriptions[type];
-    var panel = visualShell(info[0], info[1]);
+  function createProbabilityVisual() {
+    var panel = visualShell('確率の樹形図', '各段階の分かれ方を枝で表し、最後に条件に合う結果を数えます。');
     var svg = svgNode('svg', {
-      viewBox: '0 0 500 260', role: 'img', 'aria-label': info[0] + 'の模式図'
+      viewBox: '0 0 500 260', role: 'img', 'aria-label': '確率の樹形図の模式図'
     });
     svg.classList.add('visual-svg');
     panel.appendChild(svg);
 
-    function line(x1, y1, x2, y2, dashed) {
+    function line(x1, y1, x2, y2) {
       svgNode('line', {
         x1: x1, y1: y1, x2: x2, y2: y2,
-        stroke: 'var(--accent)', 'stroke-width': 2.5,
-        'stroke-dasharray': dashed ? '6 5' : 'none'
+        stroke: 'var(--accent)', 'stroke-width': 2.5
       }, svg);
     }
-    if (type === 'similar') {
-      line(60, 220, 440, 220);
-      line(60, 220, 190, 25);
-      line(190, 25, 440, 220);
-      line(155, 220, 92.5, 171.25, true);
-      line(92.5, 171.25, 190, 25, true);
-      svgLabel(svg, 48, 237, 'A', 'middle', 14);
-      svgLabel(svg, 450, 237, 'B', 'middle', 14);
-      svgLabel(svg, 190, 18, 'C', 'middle', 14);
-      svgLabel(svg, 154, 239, 'D', 'middle', 13);
-      svgLabel(svg, 82, 171, 'E', 'middle', 13);
-      svgLabel(svg, 282, 204, '大きな三角形', 'middle', 12);
-      svgLabel(svg, 124, 120, '小さな三角形', 'middle', 12);
-    } else {
-      var points = [
-        [62, 128], [205, 65], [205, 195],
-        [365, 30], [365, 98], [365, 162], [365, 230]
-      ];
-      line(points[0][0], points[0][1], points[1][0], points[1][1]);
-      line(points[0][0], points[0][1], points[2][0], points[2][1]);
-      line(points[1][0], points[1][1], points[3][0], points[3][1]);
-      line(points[1][0], points[1][1], points[4][0], points[4][1]);
-      line(points[2][0], points[2][1], points[5][0], points[5][1]);
-      line(points[2][0], points[2][1], points[6][0], points[6][1]);
-      points.forEach(function (point) {
-        svgNode('circle', { cx: point[0], cy: point[1], r: 4, fill: 'var(--accent)' }, svg);
-      });
-      svgLabel(svg, 60, 151, '開始', 'middle', 12);
-      svgLabel(svg, 205, 45, '表 1/2', 'middle', 12);
-      svgLabel(svg, 205, 218, '裏 1/2', 'middle', 12);
-      svgLabel(svg, 380, 31, '表・表', 'start', 12);
-      svgLabel(svg, 380, 101, '表・裏', 'start', 12);
-      svgLabel(svg, 380, 165, '裏・表', 'start', 12);
-      svgLabel(svg, 380, 233, '裏・裏', 'start', 12);
-    }
+    var points = [
+      [62, 128], [205, 65], [205, 195],
+      [365, 30], [365, 98], [365, 162], [365, 230]
+    ];
+    line(points[0][0], points[0][1], points[1][0], points[1][1]);
+    line(points[0][0], points[0][1], points[2][0], points[2][1]);
+    line(points[1][0], points[1][1], points[3][0], points[3][1]);
+    line(points[1][0], points[1][1], points[4][0], points[4][1]);
+    line(points[2][0], points[2][1], points[5][0], points[5][1]);
+    line(points[2][0], points[2][1], points[6][0], points[6][1]);
+    points.forEach(function (point) {
+      svgNode('circle', { cx: point[0], cy: point[1], r: 4, fill: 'var(--accent)' }, svg);
+    });
+    svgLabel(svg, 60, 151, '開始', 'middle', 12);
+    svgLabel(svg, 205, 45, '表 1/2', 'middle', 12);
+    svgLabel(svg, 205, 218, '裏 1/2', 'middle', 12);
+    svgLabel(svg, 380, 31, '表・表', 'start', 12);
+    svgLabel(svg, 380, 101, '表・裏', 'start', 12);
+    svgLabel(svg, 380, 165, '裏・表', 'start', 12);
+    svgLabel(svg, 380, 233, '裏・裏', 'start', 12);
     return panel;
   }
 
@@ -786,21 +818,20 @@
     return panel;
   }
 
+  // 動かせる図を出す項目。ほかの項目の図は index.html に直接書いてある。
+  var VISUALS = {
+    'lesson-g1-u-heimen-2': createConstructionPanel,
+    'lesson-g1-u-hirei-1': function () { return createGraphPanel('proportion'); },
+    'lesson-g1-u-hirei-2': function () { return createGraphPanel('inverse'); },
+    'lesson-g1-u-hirei-3': function () { return createGraphPanel('inverse'); },
+    'lesson-g2-u-ichiji-1': function () { return createGraphPanel('linear'); },
+    'lesson-g2-u-ichiji-2': function () { return createGraphPanel('linear'); },
+    'lesson-g2-u-kakuritsu-1': function () { return createProbabilityVisual(); },
+    'lesson-g3-u-nijou-1': function () { return createGraphPanel('quadratic'); },
+    'lesson-g3-u-nijou-2': function () { return createGraphPanel('quadratic'); }
+  };
   function buildVisualPanel(item) {
-    var unit = normalize(item.unitTitle);
-    var title = normalize(item.title);
-    if (unit.indexOf('平面図形') !== -1 && title.indexOf('基本の作図') !== -1) return createConstructionPanel();
-    if (unit.indexOf('比例と反比例') !== -1) {
-      if (title.indexOf('反比例') !== -1 || title.indexOf('グラフ上の点') !== -1) return createGraphPanel('inverse');
-      if (title.indexOf('比例') !== -1) return createGraphPanel('proportion');
-    }
-    if (unit.indexOf('一次関数') !== -1) return createGraphPanel('linear');
-    if (unit.indexOf('関数') !== -1 && (title.indexOf('グラフ') !== -1 || title.indexOf('変化の割合') !== -1 || title.indexOf('変域') !== -1 || title.indexOf('放物線') !== -1)) {
-      return createGraphPanel('quadratic');
-    }
-    if (unit.indexOf('相似') !== -1 && title.indexOf('相似条件') !== -1) return createStaticVisual('similar');
-    if (unit.indexOf('確率') !== -1 && title.indexOf('求め方') !== -1) return createStaticVisual('probability');
-    return null;
+    return VISUALS[item.id] ? VISUALS[item.id]() : null;
   }
 
   function enhanceAnswerStages(card) {
@@ -921,9 +952,9 @@
       article.className = 'wrong-review-card';
       var meta = document.createElement('p');
       meta.className = 'wrong-review-meta';
-      meta.textContent = entry.item.gradeTitle + ' / ' + entry.item.unitTitle + ' / ' + (index + 1) + '問目';
+      setMathText(meta, entry.item.gradeTitle + ' / ' + entry.item.unitTitle + ' / ' + (index + 1) + '問目');
       var title = document.createElement('h3');
-      title.textContent = entry.item.title;
+      setMathText(title, entry.item.title);
       var example = entry.source.cloneNode(true);
       article.appendChild(meta);
       article.appendChild(title);
@@ -942,23 +973,26 @@
     lastNormalIndex = index;
     updateWrongReviewButton();
     var item = items[index];
-    breadcrumb.textContent = item.gradeTitle + '　/　' + item.unitTitle;
+    setMathText(breadcrumb, item.gradeTitle + '　/　' + item.unitTitle);
     lessonBody.innerHTML = '';
     var card = item.el.cloneNode(true);
     card.removeAttribute('id');
     card.hidden = false;
     card.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
     lessonBody.appendChild(card);
-    if (studyMode) card.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
-      attachQuestionActions(example, item, exampleIndex);
+    card.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
+      if (studyMode) attachQuestionActions(example, item, exampleIndex);
+      attachSolvedCheck(example, item, exampleIndex);
     });
     var visual = buildVisualPanel(item);
-    if (visual && !card.querySelector('figure, svg')) {
-      var point = card.querySelector('.point');
+    if (visual) {
+      var point = card.querySelector('.cue') || card.querySelector('.point');
       var insertionPoint = point ? point.nextSibling : (card.querySelector('.ex') || card.children[1]);
       card.insertBefore(visual, insertionPoint);
     }
     if (studyMode) enhanceAnswerStages(card);
+    splitCard(card);
+    updateAnswerToggle();
 
     items.forEach(function (entry) {
       entry.link.classList.toggle('is-active', entry.id === item.id);
@@ -971,7 +1005,7 @@
     nextButton.disabled = visiblePosition < 0 || visiblePosition >= visibleItems.length - 1;
     updateLessonActions();
     if (updateHash !== false) {
-      try { history.replaceState(null, '', '#' + item.id); } catch (error) { /* ignore */ }
+      try { if (location.hash !== '#' + item.id) history.pushState(null, '', '#' + item.id); } catch (error) { /* ignore */ }
     }
   }
 
@@ -1012,6 +1046,7 @@
       showNoResults();
       return;
     }
+    if (words.length) setTocOpen(true);
     if (visibleItems.indexOf(items[currentIndex]) === -1) render(items.indexOf(visibleItems[0]));
     else {
       var pos = visibleItems.indexOf(items[currentIndex]);
@@ -1026,7 +1061,13 @@
     if (!link) return;
     event.preventDefault();
     var index = items.findIndex(function (item) { return item.id === link.dataset.itemId; });
-    if (index !== -1) render(index);
+    if (index === -1) return;
+    render(index);
+    // スマホでは、選んだら目次を閉じて本文へ移動する。
+    if (narrow.matches) {
+      setTocOpen(false);
+      document.querySelector('.content').scrollIntoView({ block: 'start' });
+    }
   });
   qEl.addEventListener('input', filter);
   prevButton.addEventListener('click', function () {
@@ -1063,14 +1104,19 @@
     }
   });
 
-  document.getElementById('toggle-toc').addEventListener('click', function () {
-    var button = this;
-    var expanded = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!expanded));
-    tocBody.hidden = expanded;
-    button.textContent = expanded ? '目次を表示' : '目次を閉じる';
-    toc.classList.toggle('is-collapsed', expanded);
+  var narrow = window.matchMedia('(max-width: 959px)');
+  var tocButton = document.getElementById('toggle-toc');
+  function setTocOpen(open) {
+    tocButton.setAttribute('aria-expanded', String(open));
+    tocBody.hidden = !open;
+    tocButton.textContent = open ? '目次を閉じる' : '目次を表示';
+    toc.classList.toggle('is-collapsed', !open);
+  }
+  tocButton.addEventListener('click', function () {
+    setTocOpen(tocButton.getAttribute('aria-expanded') !== 'true');
   });
+  if (narrow.matches) setTocOpen(false);
+  narrow.addEventListener('change', function () { setTocOpen(!narrow.matches); });
 
   var main = document.querySelector('main.page-layout');
   var sidebarButton = document.getElementById('toggle-sidebar');
@@ -1099,11 +1145,35 @@
     });
   });
 
-  function setCurrentAnswers(open) {
-    lessonBody.querySelectorAll('.ex details').forEach(function (details) { details.open = open; });
+  // 「答えを全部開く／閉じる」は1つのボタンで切り替える。
+  var answersButton = document.getElementById('toggle-answers');
+  function updateAnswerToggle() {
+    var list = Array.prototype.slice.call(lessonBody.querySelectorAll('.ex details'));
+    var allOpen = list.length > 0 && list.every(function (details) { return details.open; });
+    answersButton.disabled = !list.length;
+    answersButton.setAttribute('aria-pressed', String(allOpen));
+    answersButton.textContent = allOpen ? '答えを全部閉じる' : '答えを全部開く';
   }
-  document.getElementById('open-all').addEventListener('click', function () { setCurrentAnswers(true); });
-  document.getElementById('close-all').addEventListener('click', function () { setCurrentAnswers(false); });
+  answersButton.addEventListener('click', function () {
+    var open = answersButton.getAttribute('aria-pressed') !== 'true';
+    lessonBody.querySelectorAll('.ex details').forEach(function (details) { details.open = open; });
+    updateAnswerToggle();
+  });
+  lessonBody.addEventListener('toggle', updateAnswerToggle, true);
+
+  // URL の # が変わったとき（戻る・進む・リンク）も表示を切り替える。
+  function indexFromHash() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    var index = items.findIndex(function (item) { return item.id === id; });
+    if (index === -1 && id) index = items.findIndex(function (item) { return item.unit.id === id; });
+    return index;
+  }
+  window.addEventListener('hashchange', function () {
+    var index = indexFromHash();
+    if (index === -1 || (index === currentIndex && !reviewMode)) return;
+    if (visibleItems.indexOf(items[index]) === -1) { qEl.value = ''; filter(); }
+    render(index, false);
+  });
 
   // ダークモード。初回はOS設定に合わせ、その後は本人の選択を保持する。
   var themeButton = document.getElementById('theme-toggle');
@@ -1143,11 +1213,7 @@
   });
   applyMode();
   updateProgress();
-  var hash = decodeURIComponent((location.hash || '').slice(1));
-  var initialIndex = items.findIndex(function (item) { return item.id === hash; });
-  if (initialIndex === -1 && hash) {
-    initialIndex = items.findIndex(function (item) { return item.unit.id === hash; });
-  }
+  var initialIndex = indexFromHash();
   if (initialIndex === -1) initialIndex = 0;
   render(initialIndex, false);
 })();
