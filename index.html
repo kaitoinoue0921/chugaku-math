@@ -6,7 +6,7 @@
 <title>中学数学 公式と要点</title>
 <meta name="description" content="中1から中3までの数学の公式と要点を、左右2ペインで項目ごとに学習。公式・図解・例題・入試型の問題をまとめて確認できます。">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="style.css?v=20261223-exam">
+<link rel="stylesheet" href="style.css?v=20261223-test">
 </head>
 <body>
 <header class="top">
@@ -34,6 +34,13 @@
 </aside>
 
 <div class="content">
+<details class="news"><summary><b>NEW</b> 新しい情報<span>2026-12-23　確認テストを追加、入試型の問題を110問に</span></summary>
+<ul>
+<li><time>2026-12-23</time>全22単元の終わりに「確認テスト」を追加。単元の中から問題を混ぜて出し、「まだ」にした問題は次のテストで先に出ます。</li>
+<li><time>2026-12-23</time>入試型の問題を各単元3問から5問に増やしました（合計110問）。</li>
+<li><time>2026-12-23</time>「まだ」の問題が、辞書モードでも左の「間違えた問題を復習」にまとまるようにしました。</li>
+<li><time>2026-12-23</time>すべての項目に「こう見分ける」を追加し、例題と図を増やしました。</li>
+</ul></details>
 <div class="content-toolbar"><button type="button" id="toggle-answers" aria-pressed="false">答えを全部開く</button><div class="lesson-stepper"><button type="button" id="prev-item" disabled>← 前へ</button><span id="lesson-position">1 / 1</span><button type="button" id="next-item" disabled>次へ →</button></div></div>
 <section id="lesson-view" aria-live="polite"><p class="lesson-placeholder">左側から学習したい項目を選択してください。</p></section>
 <div id="content-source" hidden>
@@ -150,6 +157,10 @@
 <details><summary>答えを見る</summary><div>ポイントは、点数にもどさず基準との差だけで平均することです。差の合計は $8-5+12-3-2=10$ です。差の平均は $10\div5=2$ です。$70+2=72$ です。答えは $72$ 点。</div></details></div>
 <div class="ex" data-answer="3" data-kind="入試型"><p class="q">$(-3)^2-(-2^3)\times\left(-\dfrac34\right)$ を計算しなさい。</p>
 <details><summary>答えを見る</summary><div>ポイントは $(-3)^2$ と $-2^3$ の区別です。$(-3)^2=9$、$-2^3=-8$ です。$(-8)\times\left(-\dfrac34\right)=6$ なので $9-6=3$ です。答えは $3$。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">$a&lt;0,\ b&gt;0$ のとき、計算の結果がいつも負の数になるものをすべて選びなさい。ア $a+b$　イ $a-b$　ウ $a^2b$　エ $ab^2$</p>
+<details><summary>答えを見る</summary><div>ポイントは、2乗すると必ず正になることです。アは $a=-1,\ b=3$ のとき $2$ で、正になることがあります。イは負の数から正の数をひくので、いつも負です。ウは（正）×（正）で正、エは（負）×（正）で負です。答えは イ、エ。</div></details></div>
+<div class="ex" data-answer="7" data-kind="入試型"><p class="q">月曜日の気温は12℃だった。火曜日から金曜日までの、前日との気温の差は順に $+3,-5,+2,-4$ （℃）だった。5日間で最も高い気温と最も低い気温の差は何℃ですか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、「前日との差」は順にたしていかないと比べられないことです。気温は順に $12,15,10,12,8$ です。最も高いのは $15$、最も低いのは $8$ なので、差は $15-8=7$ です。答えは $7$ ℃。</div></details></div>
 </article>
 </section>
 
@@ -273,6 +284,10 @@
 <details><summary>答えを見る</summary><div>ポイントは、角の石を2回数えないことです。1辺を $n-1$ 個のかたまりとみると、4辺で $4(n-1)$ 個です。$n=15$ のとき $4\times14=56$ です。$4n-4$ と表しても同じです。答えは $4(n-1)$ で、15個のとき $56$ 個。（入力は数だけ）</div></details></div>
 <div class="ex" data-kind="入試型"><p class="q">定価 $a$ 円の品物を2割引きで1個と、1個 $b$ 円の品物を3個買うと、代金は2000円より安かった。この関係を不等式で表しなさい。</p>
 <details><summary>答えを見る</summary><div>ポイントは「2割引き」を0.8倍と読みかえることです。1つ目は $0.8a$ 円、2つ目は $3b$ 円です。「より安い」は2000をふくみません。答えは $0.8a+3b&lt;2000$。</div></details></div>
+<div class="ex" data-answer="199" data-kind="入試型"><p class="q">$3,7,11,15,\cdots$ のように、ある規則で数が並んでいる。50番目の数を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、4ずつふえるので $4n$ と比べることです。$4n$ は $4,8,12,16,\cdots$ なので、$n$ 番目の数は $4n-1$ です。$4\times50-1=199$ です。答えは $199$。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">あるテストで、男子15人の平均点が $a$ 点、女子20人の平均点が $b$ 点だった。35人全体の平均点を $a,b$ を使って表しなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、平均どうしを平均せず、合計点にもどすことです。合計点は、男子が $15a$ 点、女子が $20b$ 点です。全体の平均は $\dfrac{15a+20b}{35}=\dfrac{3a+4b}{7}$ です。人数がちがうので $\dfrac{a+b}{2}$ にはなりません。答えは $\dfrac{3a+4b}{7}$ 点。</div></details></div>
 </article>
 </section>
 
@@ -347,6 +362,10 @@
 <details><summary>答えを見る</summary><div>ポイントは、水を加えても食塩の重さが変わらないことです。食塩は $300\times0.08=24$ g です。加える水を $x$ g とすると $(300+x)\times0.06=24$ です。$300+x=400$ より $x=100$ です。答えは $100$ g。</div></details></div>
 <div class="ex" data-answer="6" data-kind="入試型"><p class="q">$x$ についての方程式 $ax+5=3x-1$ の解が $x=-2$ のとき、$a$ の値を求めなさい。</p>
 <details><summary>答えを見る</summary><div>ポイントは「解＝代入すると成り立つ数」です。$x=-2$ を代入すると $-2a+5=-7$ です。$-2a=-12$ より $a=6$ です。答えは $6$。</div></details></div>
+<div class="ex" data-answer="1000" data-kind="入試型"><p class="q">ある品物に、原価の3割の利益を見こんで定価をつけた。定価の200円引きで売ると、利益は100円だった。原価は何円ですか。</p>
+<details><summary>答えを見る</summary><div>ポイントは「売った値段＝原価＋利益」です。原価を $x$ 円とすると、定価は $1.3x$ 円です。$1.3x-200=x+100$ より $0.3x=300$、$x=1000$ です。答えは $1000$ 円。</div></details></div>
+<div class="ex" data-answer="1200" data-kind="入試型"><p class="q">家と公園の間を往復した。行きは分速60m、帰りは分速80mで歩くと、往復で35分かかった。家から公園までの道のりは何mですか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、道のりを $x$ m とおいて時間の式をつくることです。行きは $\dfrac{x}{60}$ 分、帰りは $\dfrac{x}{80}$ 分なので $\dfrac{x}{60}+\dfrac{x}{80}=35$ です。両辺に $240$ をかけて $4x+3x=8400$、$x=1200$ です。答えは $1200$ m。</div></details></div>
 </article>
 </section>
 
@@ -438,6 +457,10 @@
 <details><summary>答えを見る</summary><div>ポイントは、$xy=12$ となる整数の組を数えることです。$x$ は12の約数なので $1,2,3,4,6,12$ の6個です。負の数の組もあるので、全部で $6\times2=12$ です。答えは $12$ 個。</div></details></div>
 <div class="ex" data-answer="3" data-kind="入試型"><p class="q">$AB=6$ cm、$BC=10$ cm の長方形ABCDで、点PがBを出発し、辺BC上をCまで秒速2cmで進む。△ABPの面積が18cm²になるのは何秒後ですか。</p>
 <details><summary>答えを見る</summary><div>ポイントは、面積を時間の式で表すことです。$x$ 秒後の $BP=2x$ cm なので、面積は $\dfrac12\times2x\times6=6x$ です。$6x=18$ より $x=3$ です。Cに着くのは5秒後なので問題に合います。答えは $3$ 秒後。</div></details></div>
+<div class="ex" data-answer="15" data-kind="入試型"><p class="q">歯の数が24の歯車Aと、歯の数が16の歯車Bがかみ合って回っている。Aが毎分10回転するとき、Bは毎分何回転しますか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、かみ合う歯の数が同じなので「歯の数×回転数」が一定になることです。Aで $24\times10=240$ です。Bの歯の数を $x$、回転数を $y$ とすると $xy=240$ で、反比例です。$y=\dfrac{240}{16}=15$ です。答えは毎分 $15$ 回転。</div></details></div>
+<div class="ex" data-answer="12" data-kind="入試型"><p class="q">反比例 $y=\dfrac ax$ で、$x$ の値が2から6まで増加すると、$y$ の値は4減少する。$a$ の値を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、$x=2$ と $x=6$ のときの $y$ をどちらも $a$ で表すことです。順に $\dfrac a2$、$\dfrac a6$ です。4減るので $\dfrac a2-\dfrac a6=4$ です。両辺に6をかけて $3a-a=24$、$a=12$ です。答えは $12$。</div></details></div>
 </article>
 </section>
 
@@ -617,6 +640,34 @@ $$S=\pi r^2\times\frac{a}{360}=\frac12\ell r$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、回転の中心・半径・角度を順に書き出すことです。1回の転がりで三角形は120度回ります。1回目はCが中心で、Aは半径6cm、120度の弧を動きます。2回目はAが中心なので動きません。3回目はBが中心で、Aは再び同じ長さの弧を動きます。$2\times\left(12\pi\times\dfrac13\right)=8\pi$ です。答えは $8\pi$ cm。</div></details></div>
+<div class="ex" data-answer="24" data-kind="入試型"><p class="q">3辺が6cm、8cm、10cmの直角三角形がある。それぞれの辺を直径とする半円を図のようにかいた。色をつけた2つの部分の面積の和は何cm²ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-20 -121 228 145" width="228" role="img" aria-label="直角三角形の3辺を直径とする半円。2つの三日月形に色がついている">
+<polygon points="0.0,-0.0 -3.2,-4.7 -6.0,-9.5 -8.5,-14.6 -10.5,-19.9 -12.1,-25.3 -13.3,-30.9 -14.1,-36.5 -14.4,-42.1 -14.3,-47.8 -13.7,-53.4 -12.7,-58.9 -11.2,-64.4 -9.3,-69.7 -7.0,-74.9 -4.4,-79.9 -1.3,-84.6 2.1,-89.1 5.9,-93.3 10.0,-97.2 14.4,-100.8 19.1,-104.0 23.9,-106.8 29.0,-109.3 34.3,-111.3 39.7,-112.9 45.3,-114.1 50.9,-114.9 56.5,-115.2 62.2,-115.1 67.8,-114.5 73.3,-113.5 78.8,-112.0 84.1,-110.1 89.3,-107.8 94.3,-105.2 99.0,-102.1 103.5,-98.7 107.7,-94.9 111.6,-90.8 115.2,-86.4 114.4,-86.6 111.0,-87.5 107.6,-88.3 104.1,-88.9 100.6,-89.4 97.1,-89.7 93.5,-89.9 90.0,-90.0 86.5,-89.9 82.9,-89.7 79.4,-89.4 75.9,-88.9 72.4,-88.3 69.0,-87.5 65.6,-86.6 62.2,-85.6 58.8,-84.4 55.6,-83.1 52.3,-81.7 49.1,-80.2 46.0,-78.5 43.0,-76.7 40.0,-74.8 37.1,-72.8 34.3,-70.7 31.5,-68.4 28.9,-66.1 26.4,-63.6 23.9,-61.1 21.6,-58.5 19.3,-55.7 17.2,-52.9 15.2,-50.0 13.3,-47.0 11.5,-44.0 9.8,-40.9 8.3,-37.7 6.9,-34.4 5.6,-31.2 4.4,-27.8 3.4,-24.4 2.5,-21.0 1.7,-17.6 1.1,-14.1 0.6,-10.6 0.3,-7.1 0.1,-3.5 0.0,-0.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="115.2,-86.4 118.7,-88.8 122.4,-90.9 126.2,-92.8 130.1,-94.3 134.2,-95.5 138.3,-96.4 142.5,-97.0 146.8,-97.2 151.0,-97.1 155.2,-96.7 159.4,-95.9 163.5,-94.8 167.5,-93.4 171.4,-91.7 175.1,-89.7 178.7,-87.4 182.0,-84.8 185.2,-82.0 188.1,-78.9 190.8,-75.6 193.2,-72.1 195.3,-68.4 197.2,-64.6 198.7,-60.7 199.9,-56.6 200.8,-52.5 201.4,-48.3 201.6,-44.0 201.5,-39.8 201.1,-35.6 200.3,-31.4 199.2,-27.3 197.8,-23.3 196.1,-19.4 194.1,-15.7 191.8,-12.1 189.2,-8.8 186.4,-5.6 183.3,-2.7 180.0,-0.0 180.0,-0.0 179.9,-3.5 179.7,-7.1 179.4,-10.6 178.9,-14.1 178.3,-17.6 177.5,-21.0 176.6,-24.4 175.6,-27.8 174.4,-31.2 173.1,-34.4 171.7,-37.7 170.2,-40.9 168.5,-44.0 166.7,-47.0 164.8,-50.0 162.8,-52.9 160.7,-55.7 158.4,-58.5 156.1,-61.1 153.6,-63.6 151.1,-66.1 148.5,-68.4 145.7,-70.7 142.9,-72.8 140.0,-74.8 137.0,-76.7 134.0,-78.5 130.9,-80.2 127.7,-81.7 124.4,-83.1 121.2,-84.4 117.8,-85.6 114.4,-86.6" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,0.0 180.0,0.0 115.2,-86.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="107.2,-80.4 113.2,-72.4 121.2,-78.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="67.6" y="-26.2" font-size="14" text-anchor="middle" fill="currentColor">8cm</text>
+<text x="131.6" y="-30.2" font-size="14" text-anchor="middle" fill="currentColor">6cm</text>
+<text x="90.0" y="19.0" font-size="14" text-anchor="middle" fill="currentColor">10cm</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、全体の面積から大きい半円をひくことです。色の部分は「直角三角形＋小さい半円2つ−大きい半円」です。直角三角形は $\dfrac12\times6\times8=24$、小さい半円は $\dfrac92\pi$ と $8\pi$、大きい半円は $\dfrac{25}{2}\pi$ です。$24+\dfrac92\pi+8\pi-\dfrac{25}{2}\pi=24$ です。答えは $24$ cm²。</div></details></div>
+<div class="ex" data-answer="29π" data-kind="入試型"><p class="q">1辺4mの正方形の小屋の外側の角に、長さ6mのロープで犬がつながれている。犬は小屋の中には入れない。犬が動ける範囲の面積は何m²ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-78 -78 156 156" width="156" role="img" aria-label="1辺4mの正方形の小屋の角に6mのロープでつながれた犬の動ける範囲">
+<polygon points="0.0,0.0 -72.0,0.0 -71.5,8.5 -70.0,16.8 -67.5,24.9 -64.2,32.7 -59.9,40.0 -54.7,46.8 -48.9,52.9 -42.3,58.2 -35.2,62.8 -27.6,66.5 -19.5,69.3 -11.3,71.1 -2.8,71.9 5.6,71.8 14.0,70.6 22.2,68.5 30.1,65.4 37.6,61.4 44.6,56.5 50.9,50.9 56.5,44.6 61.4,37.6 65.4,30.1 68.5,22.2 70.6,14.0 71.8,5.6 71.9,-2.8 71.1,-11.3 69.3,-19.5 66.5,-27.6 62.8,-35.2 58.2,-42.3 52.9,-48.9 46.8,-54.7 40.0,-59.9 32.7,-64.2 24.9,-67.5 16.8,-70.0 8.5,-71.5 0.0,-72.0 0.0,0.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="-48.0,0.0 -72.0,-0.0 -72.0,-0.9 -71.9,-1.9 -71.8,-2.8 -71.7,-3.8 -71.5,-4.7 -71.3,-5.6 -71.1,-6.5 -70.8,-7.4 -70.5,-8.3 -70.2,-9.2 -69.8,-10.0 -69.4,-10.9 -68.9,-11.7 -68.5,-12.5 -68.0,-13.3 -67.4,-14.1 -66.8,-14.9 -66.2,-15.6 -65.6,-16.3 -65.0,-17.0 -64.3,-17.6 -63.6,-18.2 -62.9,-18.8 -62.1,-19.4 -61.3,-20.0 -60.5,-20.5 -59.7,-20.9 -58.9,-21.4 -58.0,-21.8 -57.2,-22.2 -56.3,-22.5 -55.4,-22.8 -54.5,-23.1 -53.6,-23.3 -52.7,-23.5 -51.8,-23.7 -50.8,-23.8 -49.9,-23.9 -48.9,-24.0 -48.0,-24.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,-48.0 0.0,-72.0 -0.9,-72.0 -1.9,-71.9 -2.8,-71.8 -3.8,-71.7 -4.7,-71.5 -5.6,-71.3 -6.5,-71.1 -7.4,-70.8 -8.3,-70.5 -9.2,-70.2 -10.0,-69.8 -10.9,-69.4 -11.7,-68.9 -12.5,-68.5 -13.3,-68.0 -14.1,-67.4 -14.9,-66.8 -15.6,-66.2 -16.3,-65.6 -17.0,-65.0 -17.6,-64.3 -18.2,-63.6 -18.8,-62.9 -19.4,-62.1 -20.0,-61.3 -20.5,-60.5 -20.9,-59.7 -21.4,-58.9 -21.8,-58.0 -22.2,-57.2 -22.5,-56.3 -22.8,-55.4 -23.1,-54.5 -23.3,-53.6 -23.5,-52.7 -23.7,-51.8 -23.8,-50.8 -23.9,-49.9 -24.0,-48.9 -24.0,-48.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,0.0 -48.0,0.0 -48.0,-48.0 0.0,-48.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="-24.0" y="-19.0" font-size="14" text-anchor="middle" fill="currentColor">小屋</text>
+<circle cx="0.0" cy="0.0" r="3.2" fill="currentColor"/>
+<polyline points="0.0,0.0 50.9,50.9" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="37.2" y="20.2" font-size="14" text-anchor="middle" fill="#d1495b">6m</text>
+<text x="14.0" y="-19.0" font-size="14" text-anchor="middle" fill="currentColor">4m</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、ロープが小屋の角に当たると、そこを中心に短い半径で回ることです。まず半径6m、中心角270度のおうぎ形で $36\pi\times\dfrac34=27\pi$ です。角で折れると残りのロープは $6-4=2$ m です。半径2m、中心角90度のおうぎ形が2つで $4\pi\times\dfrac14\times2=2\pi$ です。答えは $29\pi$ m²。</div></details></div>
 </article>
 </section>
 
@@ -864,6 +915,31 @@ $$S=4\pi r^2$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、どの面を底面とみると高さがわかるかです。切り取るのは三角錐A-BDEです。△ABDを底面とすると面積は $18$ cm²、高さはAE の6cmです。体積は $\dfrac13\times18\times6=36$ です。$216-36=180$ です。答えは $180$ cm³。</div></details></div>
+<div class="ex" data-answer="1" data-kind="入試型"><p class="q">底面の半径が6cmの円柱の容器に、深さ10cmまで水が入っている。半径3cmの鉄の球を完全に沈めると、水面は何cm上がりますか。水はあふれないものとします。</p>
+<details><summary>答えを見る</summary><div>ポイントは、上がった分の水の体積が球の体積と等しいことです。球の体積は $\dfrac43\pi\times3^3=36\pi$ cm³ です。水面が $x$ cm 上がるとすると $\pi\times6^2\times x=36\pi$ より $x=1$ です。答えは $1$ cm。</div></details></div>
+<div class="ex" data-answer="36" data-kind="入試型"><p class="q">1辺6cmの立方体で、6つの面の対角線の交点を結ぶと、図のような正八面体ができる。この正八面体の体積は何cm³ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-6 -184 203 208" width="203" role="img" aria-label="立方体の6つの面の中心を結んでできる正八面体">
+<polygon points="0.0,-132.0 132.0,-132.0 191.4,-178.2 59.4,-178.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,-0.0 132.0,-0.0 132.0,-132.0 0.0,-132.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="132.0,-0.0 191.4,-46.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="191.4,-46.2 191.4,-178.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="59.4,-46.2 0.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="59.4,-46.2 191.4,-46.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="59.4,-46.2 59.4,-178.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="66.0,-66.0 161.7,-89.1 125.4,-112.2 29.7,-89.1" fill="#d1495b" fill-opacity="0.18" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="95.7,-155.1 66.0,-66.0" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="95.7,-155.1 161.7,-89.1" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="95.7,-155.1 125.4,-112.2" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="95.7,-155.1 29.7,-89.1" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="95.7,-23.1 66.0,-66.0" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="95.7,-23.1 161.7,-89.1" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="95.7,-23.1 125.4,-112.2" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="95.7,-23.1 29.7,-89.1" fill="none" stroke="#d1495b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="66.0" y="19.0" font-size="14" text-anchor="middle" fill="currentColor">6cm</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、正八面体を上下2つの正四角錐に分けることです。底面になる正方形は、対角線がどちらも6cmなので面積は $6\times6\div2=18$ cm² です。それぞれの高さは $6\div2=3$ cm です。$\dfrac13\times18\times3\times2=36$ です。答えは $36$ cm³。</div></details></div>
 </article>
 </section>
 
@@ -962,6 +1038,10 @@ $$S=4\pi r^2$$</div>
 <details><summary>答えを見る</summary><div>ポイントは、偶数個の中央値はまん中2つの平均になることです。$\dfrac{8+x}{2}=9$ より $x=10$ です。合計は $3+5+8+10+11+14=51$ なので、平均値は $51\div6=\dfrac{17}{2}$ です。答えは $10$ と $\dfrac{17}{2}$。</div></details></div>
 <div class="ex" data-kind="入試型"><p class="q">ハンドボール投げで30m以上投げた生徒の相対度数は、40人のA組が0.35、30人のB組が0.40だった。30m以上投げた生徒の人数が多いのはどちらの組で、何人ですか。</p>
 <details><summary>答えを見る</summary><div>ポイントは、相対度数は割合であって人数ではないことです。A組は $40\times0.35=14$ 人、B組は $30\times0.40=12$ 人です。割合はB組が高くても、人数はA組の方が多くなります。答えは A組で14人。</div></details></div>
+<div class="ex" data-answer="65" data-kind="入試型"><p class="q">あるテストの平均点は、20人のA組が62点、30人のB組が67点だった。2つの組を合わせた50人の平均点を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、人数がちがうときは合計点にもどすことです。A組は $62\times20=1240$ 点、B組は $67\times30=2010$ 点です。$(1240+2010)\div50=65$ です。平均どうしを平均した $64.5$ ではありません。答えは $65$ 点。</div></details></div>
+<div class="ex" data-answer="1|5" data-kind="入試型"><p class="q">20人の1週間の運動時間を調べると、0時間以上2時間未満が7人、2時間以上4時間未満が2人、4時間以上6時間未満が6人、6時間以上8時間未満が5人だった。最頻値と、中央値が入る階級の階級値を、この順に答えなさい。（単位は時間）</p>
+<details><summary>答えを見る</summary><div>ポイントは、最頻値は「度数がいちばん大きい階級の階級値」、中央値は「まん中の人がいる階級」と分けて考えることです。度数が最大なのは0時間以上2時間未満なので、最頻値は $1$ です。20人の中央値は10番目と11番目を見ます。人数を順にたすと $7,9,15$ なので、どちらも4時間以上6時間未満に入り、階級値は $5$ です。答えは $1$ 時間と $5$ 時間。</div></details></div>
 </article>
 </section>
 </section>
@@ -1067,6 +1147,10 @@ $$S=4\pi r^2$$</div>
 <details><summary>答えを見る</summary><div>ポイントは、まん中の数を文字でおくことです。まん中を $n$ とすると、向かい合う2数は $n-8$ と $n+8$、$n-1$ と $n+1$ のように、和がすべて $2n$ になります。9つの和は $9n$ です。$9n=144$ より $n=16$ です。答えは $16$。</div></details></div>
 <div class="ex" data-answer="2" data-kind="入試型"><p class="q">円柱Aの底面の半径を2倍、高さを半分にした円柱Bをつくる。Bの体積はAの体積の何倍ですか。</p>
 <details><summary>答えを見る</summary><div>ポイントは、半径の変化が2乗できくことです。Aの体積は $\pi r^2h$ です。Bは $\pi(2r)^2\times\dfrac h2=2\pi r^2h$ です。答えは $2$ 倍。</div></details></div>
+<div class="ex" data-answer="5" data-kind="入試型"><p class="q">$x:y=2:3$ のとき、$\dfrac{x+y}{2x-y}$ の値を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、比を1つの文字で表すことです。0でない数 $k$ を使って $x=2k,\ y=3k$ とおきます。$\dfrac{2k+3k}{4k-3k}=\dfrac{5k}{k}=5$ です。答えは $5$。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">百の位の数が一の位の数より大きい3けたの自然数がある。この数から、百の位の数と一の位の数を入れかえた数をひくと、差は99の倍数になる。このことを説明しなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、最後に $99\times(\text{整数})$ の形をつくることです。もとの数の百の位を $a$、十の位を $b$、一の位を $c$ とすると、もとの数は $100a+10b+c$、入れかえた数は $100c+10b+a$ と表せる。差は $(100a+10b+c)-(100c+10b+a)=99a-99c=99(a-c)$。$a-c$ は整数なので、$99(a-c)$ は99の倍数である。したがって、差は99の倍数になる。</div></details></div>
 </article>
 </section>
 
@@ -1130,6 +1214,10 @@ $$S=4\pi r^2$$</div>
 <details><summary>答えを見る</summary><div>ポイントは「全体の重さ」と「食塩の重さ」の2本の式です。5%を $x$ g、10%を $y$ g とすると $x+y=400$、$0.05x+0.1y=32$ です。下を20倍して $x+2y=640$ です。ひいて $y=240$、$x=160$ です。答えは $160$ g と $240$ g。</div></details></div>
 <div class="ex" data-answer="25|150" data-kind="入試型"><p class="q">ある列車が、長さ1100mの鉄橋を渡り始めてから渡り終わるまでに50秒かかった。また、長さ2000mのトンネルに完全にかくれていた時間は74秒だった。列車の速さ（秒速何m）と長さ（m）を、この順に答えなさい。</p>
 <details><summary>答えを見る</summary><div>ポイントは、列車の先頭が進んだ道のりを図にすることです。速さを秒速 $x$ m、長さを $y$ m とします。鉄橋では $1100+y=50x$、トンネルでは $2000-y=74x$ です。2式をたすと $3100=124x$、$x=25$ です。$y=1250-1100=150$ です。答えは秒速 $25$ m、長さ $150$ m。</div></details></div>
+<div class="ex" data-answer="47" data-kind="入試型"><p class="q">2けたの自然数がある。十の位の数と一の位の数の和は11で、十の位の数と一の位の数を入れかえた数は、もとの数より27大きい。もとの自然数を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、2けたの数を $10x+y$ と表すことです。十の位を $x$、一の位を $y$ とすると $x+y=11$、$10y+x=10x+y+27$ です。2つ目を整理すると $y-x=3$ です。2式をたして $2y=14$、$y=7$、$x=4$ です。答えは $47$。</div></details></div>
+<div class="ex" data-answer="2|3" data-kind="入試型"><p class="q">次の2つの連立方程式の解は同じである。$a,b$ の値をこの順に求めなさい。$\begin{cases}3x+y=5\\ ax-by=7\end{cases}$　$\begin{cases}2x-3y=7\\ ax+by=1\end{cases}$</p>
+<details><summary>答えを見る</summary><div>ポイントは、解が同じなので $a,b$ をふくまない2式を組み合わせてよいことです。$3x+y=5$ と $2x-3y=7$ を解くと $x=2,\ y=-1$ です。残りの2式に代入すると $2a+b=7$、$2a-b=1$ です。たして $4a=8$、$a=2$、$b=3$ です。答えは $a=2,\ b=3$。</div></details></div>
 </article>
 </section>
 
@@ -1306,6 +1394,25 @@ $$\text{変化の割合}=\frac{y\text{ の増加量}}{x\text{ の増加量}}=a$$
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、三角形APCの面積を全体の半分にすることです。A$(0,6)$、B$(6,0)$ なので△OABは18、半分は9です。Cは $-x+6=\dfrac12x$ より $(4,2)$ です。△APCは底辺AP、高さ4なので $\dfrac12\times AP\times4=9$、$AP=\dfrac92$ です。$6-\dfrac92=\dfrac32$ です。答えは $\dfrac32$。</div></details></div>
+<div class="ex" data-answer="150" data-kind="入試型"><p class="q">ある電話の1か月の料金は、Aプランが基本料1000円と1分ごとに20円、Bプランが基本料2200円と1分ごとに12円である。通話時間が何分をこえると、Bプランの方が安くなりますか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、料金を2本の直線とみて、交点をさがすことです。通話時間を $x$ 分、料金を $y$ 円とすると、Aは $y=20x+1000$、Bは $y=12x+2200$ です。等しくなるのは $20x+1000=12x+2200$、$8x=1200$、$x=150$ です。傾きはBの方が小さいので、交点より右ではBが安くなります。答えは $150$ 分。</div></details></div>
+<div class="ex" data-answer="10/3" data-kind="入試型"><p class="q">直線 $y=-2x+10$ 上に、$x$ 座標、$y$ 座標がどちらも正の点Pをとる。Pから $x$ 軸、$y$ 軸に垂線PQ、PRをひくと、四角形OQPRが正方形になった。点Pの $x$ 座標を求めなさい。</p>
+<figure class="q-fig">
+<svg viewBox="-21 -192 138 214" width="138" role="img" aria-label="直線y=-2x+10上の点Pから両方の軸に垂線をひいてできる正方形">
+<polyline points="-15.0,0.0 97.5,0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="0.0,15.0 0.0,-172.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="107.5" y="5.0" font-size="14" text-anchor="middle" fill="currentColor">x</text>
+<text x="0.0" y="-177.5" font-size="14" text-anchor="middle" fill="currentColor">y</text>
+<text x="-9.0" y="14.0" font-size="14" text-anchor="middle" fill="currentColor">O</text>
+<polygon points="0.0,0.0 50.0,0.0 50.0,-50.0 0.0,-50.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-7.5,-165.0 81.0,12.0" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="-50.0" r="3.2" fill="currentColor"/>
+<text x="62.0" y="-53.0" font-size="14" text-anchor="middle" fill="currentColor">P</text>
+<text x="50.0" y="17.0" font-size="14" text-anchor="middle" fill="currentColor">Q</text>
+<text x="-12.0" y="-45.0" font-size="14" text-anchor="middle" fill="currentColor">R</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、正方形なので「$x$ 座標＝$y$ 座標」になることです。Pの $x$ 座標を $t$ とすると、P$(t,\,-2t+10)$ です。$t=-2t+10$ より $3t=10$、$t=\dfrac{10}{3}$ です。答えは $\dfrac{10}{3}$。</div></details></div>
 </article>
 </section>
 
@@ -1553,6 +1660,24 @@ $$\text{外角の和}=360^\circ$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、$\angle B$ と $\angle C$ を別々に求めようとしないことです。2つの和は $180-70=110$ 度です。その半分どうしの和は55度です。△IBCの内角の和より $180-55=125$ です。答えは $125$ 度。</div></details></div>
+<div class="ex" data-answer="72" data-kind="入試型"><p class="q">正五角形ABCDEで、対角線ACとBEの交点をPとする。$\angle APE$ は何度ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-81 -86 163 157" width="163" role="img" aria-label="正五角形ABCDEと、対角線AC、BEの交点P">
+<polygon points="0.0,-62.0 -59.0,-19.2 -36.4,50.2 36.4,50.2 59.0,-19.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,-62.0 -36.4,50.2" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-59.0,-19.2 59.0,-19.2" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-9.6,-32.5 -8.6,-32.1 -7.6,-31.6 -6.6,-31.1 -5.7,-30.5 -4.8,-29.8 -4.0,-29.1 -3.3,-28.3 -2.6,-27.4 -2.0,-26.5 -1.4,-25.5 -1.0,-24.5 -0.6,-23.5 -0.3,-22.4 -0.1,-21.3 0.0,-20.3 0.1,-19.2" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="0.0" y="-71.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="-72.3" y="-18.5" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="-44.7" y="66.5" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="44.7" y="66.5" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+<text x="72.3" y="-18.5" font-size="14" text-anchor="middle" fill="currentColor">E</text>
+<text x="-23.9" y="-2.2" font-size="14" text-anchor="middle" fill="currentColor">P</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、正五角形の中に二等辺三角形を見つけることです。正五角形の1つの内角は $540\div5=108$ 度です。△ABCは $BA=BC$ なので $\angle BAC=(180-108)\div2=36$ 度、同じように $\angle ABE=36$ 度です。$\angle APE$ は△ABPの外角なので $36+36=72$ です。答えは $72$ 度。</div></details></div>
+<div class="ex" data-answer="12" data-kind="入試型"><p class="q">内角の和が外角の和の5倍になる多角形は、何角形ですか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、外角の和が何角形でも360度であることです。内角の和は $360\times5=1800$ 度です。$180(n-2)=1800$ より $n-2=10$、$n=12$ です。答えは $12$（十二角形）。</div></details></div>
 </article>
 </section>
 
@@ -1846,6 +1971,37 @@ $$\text{外角の和}=360^\circ$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、BDとCEをふくむ2つの三角形を見つけることです。△ABDと△ACEで、正三角形の辺なので $AB=AC$…①、$AD=AE$…②。$\angle BAD=60^\circ-\angle DAC$、$\angle CAE=60^\circ-\angle DAC$ なので $\angle BAD=\angle CAE$…③。①②③より、2組の辺とその間の角がそれぞれ等しいので $\triangle ABD\equiv\triangle ACE$。対応する辺は等しいので $BD=CE$。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">平行四辺形ABCDで、辺BCの中点をMとし、AMの延長とDCの延長の交点をEとする。$AB=EC$ となることを証明しなさい。</p>
+<figure class="q-fig">
+<svg viewBox="-21 -110 201 221" width="201" role="img" aria-label="平行四辺形ABCDで、AMの延長とDCの延長の交点をEとした図">
+<polygon points="33.0,-88.0 0.0,0.0 132.0,0.0 165.0,-88.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="33.0,-88.0 99.0,88.0" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="132.0,0.0 99.0,88.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="66.0" cy="0.0" r="3.2" fill="currentColor"/>
+<text x="29.0" y="-95.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="-12.0" y="9.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="145.0" y="11.0" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="171.0" y="-95.0" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+<text x="54.0" y="17.0" font-size="14" text-anchor="middle" fill="currentColor">M</text>
+<text x="99.0" y="106.0" font-size="14" text-anchor="middle" fill="currentColor">E</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、ABとECをふくむ△ABMと△ECMに注目することです。△ABMと△ECMで、MはBCの中点なので $BM=CM$…①。対頂角は等しいので $\angle AMB=\angle EMC$…②。$AB\parallel DE$ で錯角は等しいので $\angle ABM=\angle ECM$…③。①②③より、1組の辺とその両端の角がそれぞれ等しいので $\triangle ABM\equiv\triangle ECM$。対応する辺は等しいので $AB=EC$。</div></details></div>
+<div class="ex" data-answer="36" data-kind="入試型"><p class="q">$AB=AC$ の△ABCで、辺AB上に点Dをとると、$AD=DC=CB$ となった。$\angle A$ は何度ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-69 -170 138 184" width="138" role="img" aria-label="AB=ACの三角形ABCで、AB上に点Dがあり、AD=DC=CBである図">
+<polygon points="0.0,-147.7 -48.0,0.0 48.0,0.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-29.7,-56.4 48.0,0.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-19.1,-103.5 -10.6,-100.7" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="6.5,-24.6 11.8,-31.8" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,-4.5 0.0,4.5" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="0.0" y="-154.7" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="-60.0" y="9.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="60.0" y="9.0" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="-42.7" y="-51.4" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、$\angle A=x$ とおいて、等しい角を順に $x$ で表すことです。$AD=DC$ なので $\angle ACD=x$、外角の性質から $\angle BDC=2x$ です。$DC=CB$ なので $\angle B=2x$、$AB=AC$ なので $\angle ACB=2x$ です。内角の和より $x+2x+2x=180$、$x=36$ です。答えは $36$ 度。</div></details></div>
 </article>
 </section>
 
@@ -2006,6 +2162,10 @@ $$\text{外角の和}=360^\circ$$</div>
 <details><summary>答えを見る</summary><div>ポイントは、直角三角形の斜辺が、中心を通る対角線になることです。3点の選び方は全部で20通りです。中心を通る対角線は3本で、それぞれ残り4つの頂点と直角三角形をつくります。$3\times4=12$ 通りなので $\dfrac{12}{20}=\dfrac35$ です。答えは $\dfrac35$。</div></details></div>
 <div class="ex" data-answer="1/4" data-kind="入試型"><p class="q">正方形ABCDの頂点Aにコマを置く。2つのさいころを投げ、目の和だけ、コマをB、C、D、A…の順に頂点を1つずつ進める。コマがちょうど頂点Cに止まる確率を求めなさい。</p>
 <details><summary>答えを見る</summary><div>ポイントは、4つ進むと1周することです。Cに止まるのは、和が2、6、10のときです。順に1、5、3通りで合わせて9通りです。$\dfrac{9}{36}=\dfrac14$ です。答えは $\dfrac14$。</div></details></div>
+<div class="ex" data-answer="1/3" data-kind="入試型"><p class="q">A、B、Cの3人が1回だけじゃんけんをする。あいこになる確率を求めなさい。どの手を出すことも同様に確からしいとします。</p>
+<details><summary>答えを見る</summary><div>ポイントは、あいこに「3人とも同じ」と「3人ともちがう」の2種類があることです。手の出し方は全部で $3^3=27$ 通りです。3人とも同じは3通り、3人ともちがうのは $3\times2\times1=6$ 通りで、合わせて9通りです。$\dfrac{9}{27}=\dfrac13$ です。答えは $\dfrac13$。</div></details></div>
+<div class="ex" data-answer="7/18" data-kind="入試型"><p class="q">大小2つのさいころを投げ、大の目を $a$、小の目を $b$ とする。方程式 $ax=b$ の解が整数になる確率を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは「解 $x=\dfrac ba$ が整数」を「$b$ が $a$ の倍数」と読みかえることです。$a=1$ のとき6通り、$a=2$ のとき3通り、$a=3$ のとき2通り、$a=4,5,6$ のとき1通りずつです。合わせて $6+3+2+1+1+1=14$ 通りです。$\dfrac{14}{36}=\dfrac{7}{18}$ です。答えは $\dfrac{7}{18}$。</div></details></div>
 </article>
 </section>
 
@@ -2124,6 +2284,10 @@ $$\text{外角の和}=360^\circ$$</div>
 <details><summary>答えを見る</summary><div>ポイントは、箱ひげ図から読めることと読めないことを分けることです。アは、A組が $90-10=80$、B組が $80-20=60$ なので正しいです。イは、平均点が箱ひげ図からわからないので、必ずとはいえません。ウは、B組の中央値が50点なので、高い方の20人は50点以上で正しいです。答えは ア、ウ。</div></details></div>
 <div class="ex" data-answer="8" data-kind="入試型"><p class="q">7人の得点 $4,6,7,9,10,13,15$ に1人の得点を加えて8人にすると、中央値が8.5点になった。加えた1人の得点を求めなさい。</p>
 <details><summary>答えを見る</summary><div>ポイントは、8人の中央値が4番目と5番目の平均になることです。2つの和は17です。もとの9点がどちらかに入るとき、もう一方は $17-9=8$ 点です。並べると $4,6,7,8,9,10,13,15$ となり、条件に合います。答えは $8$ 点。</div></details></div>
+<div class="ex" data-answer="6|13" data-kind="入試型"><p class="q">9個のデータを小さい順に並べると $2,4,a,8,9,11,b,15,18$ で、第1四分位数は5、第3四分位数は14だった。$a,b$ の値をこの順に求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、9個のとき、まん中の9をのぞいて前半と後半に分けることです。前半は $2,4,a,8$ の4個なので $\dfrac{4+a}{2}=5$、$a=6$ です。後半は $11,b,15,18$ の4個なので $\dfrac{b+15}{2}=14$、$b=13$ です。答えは $a=6,\ b=13$。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">30人が1か月に読んだ本の冊数を調べると、最小値3冊、第1四分位数5冊、中央値8冊、第3四分位数11冊、最大値15冊だった。必ず正しいといえるものをすべて選びなさい。ア 5冊以下の人は8人以上いる　イ ちょうど8冊読んだ人がいる　ウ 11冊以上読んだ人は8人以上いる</p>
+<details><summary>答えを見る</summary><div>ポイントは、四分位数が何番目の人の値かを考えることです。30人なので前半は15人で、第1四分位数は小さい方から8番目の人の冊数です。1番目から8番目までは5冊以下なので、アは正しいです。中央値は15番目と16番目の平均なので、7冊と9冊でも8冊になります。イは必ずとはいえません。第3四分位数は大きい方から8番目の人の冊数なので、ウは正しいです。答えは ア、ウ。</div></details></div>
 </article>
 </section>
 </section>
@@ -2202,6 +2366,22 @@ $$\text{外角の和}=360^\circ$$</div>
 <details><summary>答えを見る</summary><div>ポイントは、最後に $8\times(\text{整数})$ の形をつくることです。整数 $n$ を使って、小さい奇数を $2n-1$、大きい奇数を $2n+1$ とする。差は $(2n+1)^2-(2n-1)^2=(4n^2+4n+1)-(4n^2-4n+1)=8n$。$n$ は整数なので $8n$ は8の倍数である。したがって、差は8の倍数になる。</div></details></div>
 <div class="ex" data-kind="入試型"><p class="q">$ab-2a-b+2$ を因数分解しなさい。</p>
 <details><summary>答えを見る</summary><div>ポイントは、項が4つなら2つずつ組にすることです。$a$ をふくむ項とふくまない項に分けると $a(b-2)-(b-2)$ です。$b-2$ が共通なのでくくり出します。答えは $(a-1)(b-2)$。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">1辺が $p$ m の正方形の土地のまわりに、図のように幅 $a$ m の道がある。道の面積を $S$ m²、道のまん中を通る線（正方形）の長さを $\ell$ m とするとき、$S=a\ell$ となることを証明しなさい。</p>
+<figure class="q-fig">
+<svg viewBox="-38 -134 186 172" width="186" role="img" aria-label="1辺pの正方形の土地のまわりの幅aの道。道のまん中を通る線がℓ">
+<polygon points="-32.0,32.0 128.0,32.0 128.0,-128.0 -32.0,-128.0" fill="#2e86ab" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,0.0 96.0,0.0 96.0,-96.0 0.0,-96.0" fill="var(--surface)"  stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="-16.0,16.0 112.0,16.0 112.0,-112.0 -16.0,-112.0" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="48.0" y="-43.0" font-size="14" text-anchor="middle" fill="currentColor">土地</text>
+<text x="48.0" y="-6.0" font-size="14" text-anchor="middle" fill="currentColor">p</text>
+<text x="139.0" y="-43.0" font-size="14" text-anchor="middle" fill="currentColor">a</text>
+<polyline points="96.0,-48.0 128.0,-48.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="-4.0" y="-96.0" font-size="14" text-anchor="middle" fill="#d1495b">ℓ</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、$S$ と $a\ell$ を別々に $a,p$ で表して、同じ式になることを示すことです。外側の正方形の1辺は $p+2a$ なので、$S=(p+2a)^2-p^2=4ap+4a^2$…①。まん中の線がつくる正方形の1辺は $p+a$ なので、$\ell=4(p+a)$。よって $a\ell=4a(p+a)=4ap+4a^2$…②。①②より $S=a\ell$。</div></details></div>
+<div class="ex" data-answer="6" data-kind="入試型"><p class="q">$x^2+ax+12$ が、整数 $m,n$ を使って $(x+m)(x+n)$ と因数分解できるとき、整数 $a$ の値は全部で何個ありますか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、積が12になる整数の組を、負の数もふくめて書き出すことです。$a=m+n,\ mn=12$ です。正の組は $1$ と $12$、$2$ と $6$、$3$ と $4$ で、和は $13,8,7$ です。負の組では和が $-13,-8,-7$ です。答えは $6$ 個。</div></details></div>
 </article>
 </section>
 
@@ -2321,6 +2501,10 @@ $$\sqrt{a^2b}=a\sqrt b\quad(a>0)$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは「正方形の1辺＝面積の正の平方根」です。1辺はそれぞれ $\sqrt{18}=3\sqrt2$ cm、$\sqrt8=2\sqrt2$ cm です。たして $5\sqrt2$ です。面積をたして $\sqrt{26}$ とするのはまちがいです。答えは $5\sqrt2$ cm。</div></details></div>
+<div class="ex" data-answer="4.472" data-kind="入試型"><p class="q">$\sqrt5=2.236$ として、$\dfrac{10}{\sqrt5}$ の値を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、代入する前に有理化することです。$\dfrac{10}{\sqrt5}=\dfrac{10\sqrt5}{5}=2\sqrt5$ です。$2\times2.236=4.472$ です。先に代入すると $10\div2.236$ という面倒なわり算になります。答えは $4.472$。</div></details></div>
+<div class="ex" data-answer="2/9" data-kind="入試型"><p class="q">大小2つのさいころを投げ、出た目を $a,b$ とする。$\sqrt{ab}$ が整数になる確率を求めなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは「$\sqrt{ab}$ が整数」を「$ab$ が2乗の数」と読みかえることです。$a=b$ のときは必ず2乗の数になり、6通りです。ほかに $1$ と $4$ の組が、順番を区別して2通りあります。合わせて8通りなので $\dfrac{8}{36}=\dfrac29$ です。答えは $\dfrac29$。</div></details></div>
 </article>
 </section>
 
@@ -2423,6 +2607,22 @@ $$\sqrt{a^2b}=a\sqrt b\quad(a>0)$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、$x$ 秒後の2辺を文字で表すことです。$PB=12-x$、$BQ=x$ なので $\dfrac12x(12-x)=16$ です。整理して $x^2-12x+32=0$、$(x-4)(x-8)=0$ です。$0\leqq x\leqq12$ なので両方とも問題に合います。答えは $4$ 秒後と $8$ 秒後。</div></details></div>
+<div class="ex" data-answer="14" data-kind="入試型"><p class="q">正方形の厚紙の4すみから、1辺3cmの正方形を切り取り、折り曲げてふたのない箱をつくる。箱の容積が192cm³のとき、もとの厚紙の1辺は何cmですか。</p>
+<figure class="q-fig">
+<svg viewBox="-39 -202 227 208" width="227" role="img" aria-label="正方形の厚紙の4すみから1辺3cmの正方形を切り取った図">
+<polygon points="0.0,0.0 182.0,0.0 182.0,-182.0 0.0,-182.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,0.0 39.0,0.0 39.0,-39.0 0.0,-39.0" fill="#d1495b" fill-opacity="0.18" stroke="#d1495b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="143.0,0.0 182.0,0.0 182.0,-39.0 143.0,-39.0" fill="#d1495b" fill-opacity="0.18" stroke="#d1495b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="0.0,-143.0 39.0,-143.0 39.0,-182.0 0.0,-182.0" fill="#d1495b" fill-opacity="0.18" stroke="#d1495b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="143.0,-143.0 182.0,-143.0 182.0,-182.0 143.0,-182.0" fill="#d1495b" fill-opacity="0.18" stroke="#d1495b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="39.0,-39.0 143.0,-39.0 143.0,-143.0 39.0,-143.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="19.5" y="-187.0" font-size="14" text-anchor="middle" fill="currentColor">3cm</text>
+<text x="-20.0" y="-157.5" font-size="14" text-anchor="middle" fill="currentColor">3cm</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、箱の底の1辺が、両側から3cmずつひいた長さになることです。もとの1辺を $x$ cm とすると、底の1辺は $(x-6)$ cm、高さは3cmです。$3(x-6)^2=192$ より $(x-6)^2=64$、$x-6=\pm8$ です。$x=14,-2$ ですが、$x&gt;6$ なので $14$ です。答えは $14$ cm。</div></details></div>
+<div class="ex" data-answer="10" data-kind="入試型"><p class="q">$n$ 角形の対角線の本数は $\dfrac{n(n-3)}{2}$ 本である。対角線が35本ある多角形は何角形ですか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、式を $=35$ とおいて二次方程式にすることです。$n(n-3)=70$ より $n^2-3n-70=0$、$(n-10)(n+7)=0$ です。$n$ は3以上の自然数なので $n=10$ です。答えは $10$（十角形）。</div></details></div>
 </article>
 </section>
 
@@ -2593,6 +2793,42 @@ $$\sqrt{a^2b}=a\sqrt b\quad(a>0)$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、頂点を通る二等分線が、向かい合う辺の中点を通ることです。A$(-2,2)$、B$(4,8)$ なので、ABの中点は $\left(\dfrac{-2+4}{2},\dfrac{2+8}{2}\right)=(1,5)$ です。Oと $(1,5)$ を結ぶ直線の傾きは5です。答えは $5$。</div></details></div>
+<div class="ex" data-answer="4" data-kind="入試型"><p class="q">1辺6cmの正方形ABCDがある。点PはAを出発し、辺AB上をBまで秒速1cmで動く。点Qは同時にAを出発し、辺AD、DC上をDを通ってCまで秒速2cmで動く。△APQの面積が12cm²になるのは、出発してから何秒後ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-22 -142 161 165" width="161" role="img" aria-label="1辺6cmの正方形ABCDの辺AB上を点P、辺AD・DC上を点Qが動く図">
+<polygon points="0.0,0.0 120.0,0.0 120.0,-120.0 0.0,-120.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,0.0 36.0,0.0 0.0,-72.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="36.0" cy="0.0" r="3.2" fill="currentColor"/>
+<circle cx="0.0" cy="-72.0" r="3.2" fill="currentColor"/>
+<text x="-9.0" y="15.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="130.0" y="15.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="130.0" y="-124.0" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="-9.0" y="-124.0" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+<text x="36.0" y="18.0" font-size="14" text-anchor="middle" fill="currentColor">P</text>
+<text x="-13.0" y="-67.0" font-size="14" text-anchor="middle" fill="currentColor">Q</text>
+<text x="60.0" y="-127.0" font-size="14" text-anchor="middle" fill="currentColor">6cm</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、Qがどの辺の上にあるかで式が変わることです。QがAD上（$0\leqq x\leqq3$）のとき、面積は $\dfrac12\times x\times2x=x^2$ で、最大でも9なので12にはなりません。QがDC上（$3\leqq x\leqq6$）のとき、高さはいつも6cmなので、面積は $\dfrac12\times x\times6=3x$ です。$3x=12$ より $x=4$ です。答えは $4$ 秒後。</div></details></div>
+<div class="ex" data-answer="1/4" data-kind="入試型"><p class="q">放物線 $y=ax^2$（$a&gt;0$）上に、$x$ 座標が $-2$ と $4$ の点A、Bがある。△OABの面積が6のとき、$a$ の値を求めなさい。</p>
+<figure class="q-fig">
+<svg viewBox="-85 -134 214 156" width="214" role="img" aria-label="放物線y=ax²上の点A、Bと原点Oを結んだ三角形">
+<polyline points="-79.2,0.0 110.0,0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="0.0,13.2 0.0,-114.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="120.0" y="5.0" font-size="14" text-anchor="middle" fill="currentColor">x</text>
+<text x="0.0" y="-119.4" font-size="14" text-anchor="middle" fill="currentColor">y</text>
+<text x="-9.0" y="14.0" font-size="14" text-anchor="middle" fill="currentColor">O</text>
+<polyline points="-79.2,-71.3 -77.0,-67.4 -74.8,-63.6 -72.6,-59.9 -70.4,-56.3 -68.2,-52.9 -66.0,-49.5 -63.8,-46.3 -61.6,-43.1 -59.4,-40.1 -57.2,-37.2 -55.0,-34.4 -52.8,-31.7 -50.6,-29.1 -48.4,-26.6 -46.2,-24.3 -44.0,-22.0 -41.8,-19.9 -39.6,-17.8 -37.4,-15.9 -35.2,-14.1 -33.0,-12.4 -30.8,-10.8 -28.6,-9.3 -26.4,-7.9 -24.2,-6.7 -22.0,-5.5 -19.8,-4.5 -17.6,-3.5 -15.4,-2.7 -13.2,-2.0 -11.0,-1.4 -8.8,-0.9 -6.6,-0.5 -4.4,-0.2 -2.2,-0.1 0.0,-0.0 2.2,-0.1 4.4,-0.2 6.6,-0.5 8.8,-0.9 11.0,-1.4 13.2,-2.0 15.4,-2.7 17.6,-3.5 19.8,-4.5 22.0,-5.5 24.2,-6.7 26.4,-7.9 28.6,-9.3 30.8,-10.8 33.0,-12.4 35.2,-14.1 37.4,-15.9 39.6,-17.8 41.8,-19.9 44.0,-22.0 46.2,-24.3 48.4,-26.6 50.6,-29.1 52.8,-31.7 55.0,-34.4 57.2,-37.2 59.4,-40.1 61.6,-43.1 63.8,-46.3 66.0,-49.5 68.2,-52.9 70.4,-56.3 72.6,-59.9 74.8,-63.6 77.0,-67.4 79.2,-71.3 81.4,-75.3 83.6,-79.4 85.8,-83.7 88.0,-88.0 90.2,-92.5 92.4,-97.0 94.6,-101.7 96.8,-106.5 99.0,-111.4" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,0.0 -44.0,-22.0 88.0,-88.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<text x="-59.0" y="-19.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="101.0" y="-81.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="-44.0" y="17.0" font-size="14" text-anchor="middle" fill="currentColor">−2</text>
+<text x="88.0" y="17.0" font-size="14" text-anchor="middle" fill="currentColor">4</text>
+<polyline points="-44.0,-22.0 -44.0,0.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="88.0,-88.0 88.0,0.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、直線ABと $y$ 軸の交点で△OABを左右に分けることです。A$(-2,4a)$、B$(4,16a)$ なので、ABの傾きは $\dfrac{16a-4a}{6}=2a$、切片は $4a+4a=8a$ です。面積は $\dfrac12\times8a\times2+\dfrac12\times8a\times4=24a$ です。$24a=6$ より $a=\dfrac14$ です。答えは $\dfrac14$。</div></details></div>
 </article>
 </section>
 
@@ -2900,6 +3136,39 @@ $$AB:AC=BD:DC$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、重なった3つの相似な三角形で考えることです。上から見た三角形の相似比は $1:2:3$ なので、面積比は $1:4:9$ です。それぞれの段は差なので $1$、$4-1=3$、$9-4=5$ です。答えは $1:3:5$。</div></details></div>
+<div class="ex" data-answer="5" data-kind="入試型"><p class="q">△ABCの辺AB上に点Dがあり、$\angle ACD=\angle ABC$ である。$AC=6$ cm、$AD=4$ cm のとき、DBの長さは何cmですか。</p>
+<figure class="q-fig">
+<svg viewBox="-21 -158 276 182" width="276" role="img" aria-label="三角形ABCの辺AB上に点Dがあり、角ACDと角ABCが等しい図">
+<polygon points="234.0,0.0 0.0,0.0 157.4,-135.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="157.4,-135.9 130.0,0.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="18.0,-0.0 18.0,-0.8 17.9,-1.6 17.8,-2.4 17.7,-3.2 17.6,-4.0 17.4,-4.8 17.1,-5.5 16.9,-6.3 16.6,-7.0 16.2,-7.7 15.9,-8.5 15.5,-9.2 15.1,-9.8 14.6,-10.5 14.1,-11.1 13.6,-11.8" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="166.3,-120.2 165.6,-119.9 164.8,-119.5 164.1,-119.2 163.4,-118.9 162.6,-118.7 161.8,-118.5 161.0,-118.3 160.3,-118.1 159.5,-118.0 158.7,-118.0 157.9,-117.9 157.1,-117.9 156.3,-118.0 155.5,-118.0 154.7,-118.1 153.9,-118.3" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="246.0" y="9.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="-12.0" y="9.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="157.4" y="-142.9" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="130.0" y="19.0" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+<text x="217.7" y="-67.0" font-size="14" text-anchor="middle" fill="currentColor">6cm</text>
+<text x="182.0" y="18.0" font-size="14" text-anchor="middle" fill="currentColor">4cm</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、$\angle A$ が共通の△ACDと△ABCが相似になることです。2組の角がそれぞれ等しいので $\triangle ACD\sim\triangle ABC$ です。$AC:AB=AD:AC$ より $6:AB=4:6$、$AB=9$ です。$DB=9-4=5$ です。ABをそのまま答えないように注意します。答えは $5$ cm。</div></details></div>
+<div class="ex" data-answer="50" data-kind="入試型"><p class="q">$AD\parallel BC$ の台形ABCDで、$AD=4$ cm、$BC=6$ cm、対角線の交点をOとする。△AODの面積が8cm²のとき、台形ABCDの面積は何cm²ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-21 -126 198 149" width="198" role="img" aria-label="AD平行BCの台形ABCDと対角線の交点O">
+<polygon points="39.0,-104.0 85.8,-62.4 143.0,-104.0" fill="#2e86ab" fill-opacity="0.18" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="39.0,-104.0 0.0,0.0 156.0,0.0 143.0,-104.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="39.0,-104.0 156.0,0.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,0.0 143.0,-104.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="33.0" y="-110.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="-12.0" y="9.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="168.0" y="9.0" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="151.0" y="-110.0" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+<text x="99.8" y="-55.4" font-size="14" text-anchor="middle" fill="currentColor">O</text>
+<text x="91.0" y="-111.0" font-size="14" text-anchor="middle" fill="currentColor">4cm</text>
+<text x="78.0" y="18.0" font-size="14" text-anchor="middle" fill="currentColor">6cm</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、4つの三角形の面積を順に求めることです。$\triangle AOD\sim\triangle COB$ で相似比は $2:3$、面積比は $4:9$ なので△COBは18cm²です。△AODと△AOBは、底辺をOD、OBとみると高さが同じで、面積比は $OD:OB=2:3$ です。△AOBは12cm²で、同じように△DOCも12cm²です。$8+18+12+12=50$ です。答えは $50$ cm²。</div></details></div>
 </article>
 </section>
 
@@ -3151,6 +3420,44 @@ $$AB:AC=BD:DC$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、ABをふくむ相似な三角形を2つ見つけることです。$AB=AC$ より $\angle ABE=\angle ACB$ です。弧ABに対する円周角より $\angle ACB=\angle ADB$ なので、$\angle ABE=\angle ADB$ です。$\angle A$ が共通なので $\triangle ABE\sim\triangle ADB$ です。$AB:AD=AE:AB$ より $AB^2=9\times4=36$ です。$AB>0$ なので6です。答えは $6$。</div></details></div>
+<div class="ex" data-answer="32" data-kind="入試型"><p class="q">ABを直径とする円Oの周上に、ABについて反対側に2点C、Dをとる。$\angle ABC=58^\circ$ のとき、$\angle BDC$ は何度ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-84 -77 168 158" width="168" role="img" aria-label="ABを直径とする円と、ABについて反対側にある円周上の点C、D">
+<circle cx="0.0" cy="0.0" r="62.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="-62.0,-0.0 62.0,-0.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-62.0,-0.0 27.2,-55.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="62.0,-0.0 27.2,-55.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="27.2,-55.7 -21.2,58.3" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="62.0,-0.0 -21.2,58.3" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="52.5,-15.3 51.5,-14.6 50.6,-13.9 49.8,-13.2 48.9,-12.4 48.2,-11.5 47.5,-10.6 46.8,-9.7 46.3,-8.7 45.7,-7.7 45.3,-6.7 44.9,-5.6 44.6,-4.5 44.3,-3.4 44.1,-2.3 44.0,-1.1 44.0,-0.0" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="35.8" y="-9.5" font-size="13" text-anchor="middle" fill="#d1495b">58°</text>
+<polyline points="-6.5,47.9 -6.8,47.4 -7.2,46.9 -7.6,46.5 -8.0,46.0 -8.5,45.5 -8.9,45.1 -9.4,44.7 -9.9,44.3 -10.4,43.9 -10.9,43.5 -11.4,43.2 -11.9,42.8 -12.5,42.5 -13.0,42.2 -13.6,41.9 -14.2,41.7" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<text x="-3.0" y="40.7" font-size="13" text-anchor="middle" fill="#d1495b">x</text>
+<circle cx="0.0" cy="0.0" r="3.2" fill="currentColor"/>
+<text x="-10.0" y="16.0" font-size="14" text-anchor="middle" fill="currentColor">O</text>
+<text x="-75.0" y="5.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="75.0" y="5.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="35.2" y="-61.7" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="-26.2" y="76.3" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、直径を見たら90度の円周角をさがすことです。ABは直径なので $\angle ACB=90$ 度です。△ABCで $\angle BAC=180-90-58=32$ 度です。弧BCに対する円周角は等しいので $\angle BDC=\angle BAC=32$ 度です。答えは $32$ 度。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">円周上に4点A、B、C、Dがあり、弦ACとBDの交点をPとする。$\triangle ABP\sim\triangle DCP$ を証明しなさい。</p>
+<figure class="q-fig">
+<svg viewBox="-75 -68 149 134" width="149" role="img" aria-label="円周上の4点A、B、C、Dと、弦AC、BDの交点P">
+<circle cx="0.0" cy="0.0" r="62.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="-39.9,-47.5 53.7,31.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-53.7,31.0 39.9,-47.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="-39.9,-47.5 -53.7,31.0" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="53.7,31.0 39.9,-47.5" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linejoin="round"/>
+<text x="-48.9" y="-53.5" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="-65.7" y="44.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="65.7" y="44.0" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="48.9" y="-53.5" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+<text x="-0.0" y="6.9" font-size="14" text-anchor="middle" fill="currentColor">P</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、同じ弧に対する円周角を見つけることです。△ABPと△DCPで、弧BCに対する円周角は等しいので $\angle BAP=\angle CDP$…①。対頂角は等しいので $\angle APB=\angle DPC$…②。①②より、2組の角がそれぞれ等しいので $\triangle ABP\sim\triangle DCP$。</div></details></div>
 </article>
 </section>
 
@@ -3440,6 +3747,47 @@ $$AB:AC=BD:DC$$</div>
 </svg>
 </figure>
 <details><summary>答えを見る</summary><div>ポイントは、側面の展開図のおうぎ形で考えることです。中心角は $360\times\dfrac28=90$ 度です。最も短い糸は、おうぎ形の両端を結ぶ線分です。2辺が8cmの直角二等辺三角形なので $8\sqrt2$ です。答えは $8\sqrt2$ cm。</div></details></div>
+<div class="ex" data-answer="18√3" data-kind="入試型"><p class="q">1辺6cmの立方体ABCD-EFGHを、3点A、C、Fを通る平面で切る。切り口の△ACFの面積は何cm²ですか。</p>
+<figure class="q-fig">
+<svg viewBox="-21 -199 234 222" width="234" role="img" aria-label="1辺6cmの立方体ABCD-EFGHを3点A、C、Fを通る平面で切った図">
+<polygon points="0.0,-132.0 191.4,-178.2 132.0,-0.0" fill="#d1495b" fill-opacity="0.18" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,-132.0 132.0,-132.0 191.4,-178.2 59.4,-178.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,-0.0 132.0,-0.0 132.0,-132.0 0.0,-132.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="132.0,-0.0 191.4,-46.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="191.4,-46.2 191.4,-178.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="59.4,-46.2 0.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="59.4,-46.2 191.4,-46.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="59.4,-46.2 59.4,-178.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="-12.0" y="-127.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="144.0" y="-117.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="201.4" y="-182.2" font-size="14" text-anchor="middle" fill="currentColor">C</text>
+<text x="53.4" y="-184.2" font-size="14" text-anchor="middle" fill="currentColor">D</text>
+<text x="-12.0" y="11.0" font-size="14" text-anchor="middle" fill="currentColor">E</text>
+<text x="138.0" y="18.0" font-size="14" text-anchor="middle" fill="currentColor">F</text>
+<text x="204.4" y="-37.2" font-size="14" text-anchor="middle" fill="currentColor">G</text>
+<text x="49.4" y="-49.2" font-size="14" text-anchor="middle" fill="currentColor">H</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、3辺がすべて面の対角線なので正三角形になることです。1辺は $6\sqrt2$ cm です。正三角形の高さは $6\sqrt2\times\dfrac{\sqrt3}{2}=3\sqrt6$ cm です。面積は $\dfrac12\times6\sqrt2\times3\sqrt6=9\sqrt{12}=18\sqrt3$ です。答えは $18\sqrt3$ cm²。</div></details></div>
+<div class="ex" data-answer="12" data-kind="入試型"><p class="q">半径9cmの円と半径4cmの円が、図のようにぴったり接していて、どちらも直線 $\ell$ に接している。$\ell$ との接点をA、Bとするとき、ABの長さは何cmですか。</p>
+<figure class="q-fig">
+<svg viewBox="-96 -166 277 189" width="277" role="img" aria-label="直線ℓに接し、たがいに接する半径9cmと4cmの円">
+<polyline points="-90.0,0.0 162.0,0.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-81.0" r="81.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="108.0" cy="-36.0" r="36.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="0.0,-81.0 108.0,-36.0" fill="none" stroke="#d1495b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0.0,-81.0 0.0,0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="108.0,-36.0 108.0,0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="0.0" cy="-81.0" r="3.2" fill="currentColor"/>
+<circle cx="108.0" cy="-36.0" r="3.2" fill="currentColor"/>
+<text x="-18.0" y="-35.5" font-size="14" text-anchor="middle" fill="currentColor">9cm</text>
+<text x="162.0" y="-11.0" font-size="14" text-anchor="middle" fill="currentColor">4cm</text>
+<text x="0.0" y="18.0" font-size="14" text-anchor="middle" fill="currentColor">A</text>
+<text x="108.0" y="18.0" font-size="14" text-anchor="middle" fill="currentColor">B</text>
+<text x="172.0" y="5.0" font-size="14" text-anchor="middle" fill="currentColor">ℓ</text>
+</svg>
+</figure>
+<details><summary>答えを見る</summary><div>ポイントは、2つの中心を結ぶ線分を斜辺とする直角三角形をつくることです。中心どうしの距離は $9+4=13$ cm です。小さい円の中心から大きい円の半径に垂線をひくと、直角をはさむ1辺は $9-4=5$ cm、もう1辺がABと等しくなります。$\sqrt{13^2-5^2}=\sqrt{144}=12$ です。答えは $12$ cm。</div></details></div>
 </article>
 </section>
 
@@ -3554,6 +3902,10 @@ $$AB:AC=BD:DC$$</div>
 <details><summary>答えを見る</summary><div>ポイントは、標本の平均を全体の平均とみなすことです。10ページの合計は280語なので、平均は28語です。$28\times900=25200$ です。答えはおよそ $25200$ 語。</div></details></div>
 <div class="ex" data-answer="300" data-kind="入試型"><p class="q">赤玉と白玉が合わせて800個入った袋から、40個を取り出して赤玉の個数を数え、もどしてよく混ぜる作業を5回行った。赤玉の個数は $14,17,15,13,16$ だった。袋の中の赤玉はおよそ何個ですか。</p>
 <details><summary>答えを見る</summary><div>ポイントは、1回ごとのばらつきを平均でならすことです。平均は $75\div5=15$ 個です。赤玉の割合は $\dfrac{15}{40}=\dfrac38$ です。$800\times\dfrac38=300$ です。答えはおよそ $300$ 個。</div></details></div>
+<div class="ex" data-answer="250" data-kind="入試型"><p class="q">同じ種類のボタンが箱にたくさん入っている。箱の重さをのぞくと、全部で600gだった。無作為に20個を取り出して重さをはかると48gだった。ボタンは全部でおよそ何個ありますか。</p>
+<details><summary>答えを見る</summary><div>ポイントは、個数と重さが比例するとみなすことです。1個あたりの重さは $48\div20=2.4$ g です。$600\div2.4=250$ です。答えはおよそ $250$ 個。</div></details></div>
+<div class="ex" data-kind="入試型"><p class="q">1000人の身長の平均を推定するため、無作為に20人を選んで平均を求めることを何回もくり返した。次に、100人を選ぶことを何回もくり返した。平均のばらつきが小さいのは、20人と100人のどちらの場合ですか。理由も答えなさい。</p>
+<details><summary>答えを見る</summary><div>ポイントは、標本が大きいほど、かたよった選び方の影響が小さくなることです。20人だと、背の高い人が数人多く選ばれただけで平均が大きく動きます。100人だと、高い人と低い人が打ち消し合い、全体の平均に近い値が出やすくなります。答えは100人の場合。</div></details></div>
 </article>
 </section>
 </section>
@@ -3567,6 +3919,6 @@ $$AB:AC=BD:DC$$</div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="app.js?v=20261223-exam"></script>
+<script defer src="app.js?v=20261223-test"></script>
 </body>
 </html>

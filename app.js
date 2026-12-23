@@ -22,6 +22,14 @@
   }
   var grades = Array.prototype.slice.call(source.querySelectorAll('.grade'));
 
+  // 各単元の最後に「確認テスト」の項目を足す（問題は表示のたびに単元内から選ぶ）。
+  source.querySelectorAll('.unit').forEach(function (unit) {
+    var test = document.createElement('article');
+    test.className = 'item item-test';
+    test.innerHTML = '<h4><span class="no">' + (unit.querySelectorAll('.item').length + 1) + '</span>確認テスト</h4>';
+    unit.appendChild(test);
+  });
+
   // 学年・単元・各項目から、左側のナビゲーションを生成する。
   grades.forEach(function (grade) {
     var gradeGroup = document.createElement('section');
@@ -52,7 +60,7 @@
           unit: unit,
           gradeTitle: grade.querySelector('h2').textContent,
           unitTitle: unit.querySelector('h3').textContent,
-          title: el.querySelector('h4') ? el.querySelector('h4').textContent.trim().replace(/^\d+\s*/, '') : '項目',
+          title: itemTitle(el),
           no: el.querySelector('h4 .no') ? el.querySelector('h4 .no').textContent.trim() : String(itemIndex + 1),
           text: ''
         };
@@ -97,6 +105,16 @@
     });
     tocBody.appendChild(gradeGroup);
   });
+
+  // 番号の印だけを除いて見出しを取り出す（「2点間の距離」の2は残す）。
+  function itemTitle(el) {
+    var heading = el.querySelector('h4');
+    if (!heading) return '項目';
+    heading = heading.cloneNode(true);
+    var no = heading.querySelector('.no');
+    if (no) no.remove();
+    return heading.textContent.trim();
+  }
 
   function normalize(value) {
     return String(value).normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, function (c) {
@@ -179,6 +197,7 @@
       : '間違えた問題を復習（' + wrongExamples.length + '）';
     wrongReviewButton.setAttribute('aria-pressed', String(reviewMode));
     wrongReviewButton.classList.toggle('is-active', reviewMode);
+    wrongReviewButton.classList.toggle('has-wrong', reviewMode || wrongExamples.length > 0);
   }
 
   function updateQuestionFeedback(ex, key) {
@@ -342,6 +361,141 @@
     card.appendChild(read);
     card.appendChild(solve);
     card.classList.add('is-split');
+  }
+
+  // ---- 単元末の確認テスト ----
+  var TEST_SIZE = 6;
+  var testState = {};
+  function setMember(list, key, on) { if (has(list, key) !== on) toggleSet(list, key); }
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var k = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[k]; list[k] = t;
+    }
+    return list;
+  }
+  // 前の問題や解説の図を見ないと解けない問題は、単独では出さない。
+  function standsAlone(ex) {
+    return !/^上(の|と)|解説の図|図の左の形/.test(ex.querySelector('.q').textContent.trim());
+  }
+  function pickTest(testItem) {
+    var groups = [];
+    items.forEach(function (item) {
+      if (item.unit !== testItem.unit || item.el.classList.contains('item-test')) return;
+      var pool = [];
+      item.el.querySelectorAll('.ex').forEach(function (ex, i) {
+        if (!standsAlone(ex)) return;
+        var key = questionKey(item, i);
+        // 「まだ」の問題 → 手をつけていない問題 → できた問題 の順に選ぶ。
+        var rank = has(wrongExamples, key) ? 0 : (has(solvedExamples, key) ? 2 : 1);
+        pool.push({ item: item, source: ex, key: key, rank: rank, exam: item.el.classList.contains('item-exam') });
+      });
+      shuffle(pool).sort(function (a, b) { return a.rank - b.rank; });
+      if (pool.length) groups.push(pool);
+    });
+    // まず各項目から1問ずつ、足りない分は残りから足す。
+    var picks = groups.map(function (pool) { return pool.shift(); });
+    var rest = shuffle([].concat.apply([], groups)).sort(function (a, b) { return a.rank - b.rank; });
+    while (picks.length < TEST_SIZE && rest.length) picks.push(rest.shift());
+    shuffle(picks).sort(function (a, b) { return a.exam - b.exam; });
+    return { picks: picks, marks: {} };
+  }
+  function lessonLink(item) {
+    var link = document.createElement('a');
+    link.href = '#' + item.id;
+    setMathText(link, item.title);
+    return link;
+  }
+  function buildUnitTest(card, testItem) {
+    var state = testState[testItem.id] || (testState[testItem.id] = pickTest(testItem));
+    var lead = document.createElement('p');
+    lead.className = 'test-lead';
+    lead.textContent = 'この単元の問題を混ぜて出します。どの項目の考え方を使うかを、自分で決めてから解きましょう。答えを見たら「できた」か「まだ」を選びます。';
+    card.appendChild(lead);
+    var grid = document.createElement('div');
+    grid.className = 'test-list';
+    card.appendChild(grid);
+    var end = document.createElement('div');
+    end.className = 'test-end';
+    var result = document.createElement('div');
+    result.setAttribute('aria-live', 'polite');
+    var again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'test-again';
+    again.textContent = '別の問題にする';
+    again.addEventListener('click', function () {
+      delete testState[testItem.id];
+      render(items.indexOf(testItem), false);
+      document.querySelector('.content').scrollIntoView({ block: 'start' });
+    });
+    end.appendChild(result);
+    end.appendChild(again);
+    card.appendChild(end);
+
+    function updateEnd() {
+      result.innerHTML = '';
+      if (!state.picks.every(function (p) { return state.marks[p.key]; })) return;
+      var again = [];
+      state.picks.forEach(function (p) {
+        if (state.marks[p.key] === 'yet' && again.indexOf(p.item) === -1) again.push(p.item);
+      });
+      var title = document.createElement('strong');
+      title.textContent = again.length ? 'もう一度読む項目' : 'この単元の考え方は使えています。次の単元へ進みましょう。';
+      result.appendChild(title);
+      if (!again.length) return;
+      var list = document.createElement('ul');
+      again.forEach(function (item) {
+        var li = document.createElement('li');
+        li.appendChild(lessonLink(item));
+        list.appendChild(li);
+      });
+      result.appendChild(list);
+    }
+
+    state.picks.forEach(function (pick, index) {
+      var ex = pick.source.cloneNode(true);
+      ex.removeAttribute('data-kind');
+      ex.setAttribute('data-test-no', index + 1);
+      ex.querySelectorAll('details').forEach(function (d) { d.open = false; });
+      var row = document.createElement('div');
+      row.className = 'test-mark';
+      var buttons = {};
+      var used = document.createElement('span');
+      used.className = 'test-used';
+      function show() {
+        var mark = state.marks[pick.key];
+        Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-pressed', String(mark === k)); });
+        used.innerHTML = '';
+        if (mark) {
+          used.appendChild(document.createTextNode('使う項目：'));
+          used.appendChild(lessonLink(pick.item));
+        }
+      }
+      [['done', 'できた'], ['yet', 'まだ']].forEach(function (def) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'test-' + def[0];
+        b.textContent = def[1];
+        b.addEventListener('click', function () {
+          state.marks[pick.key] = def[0];
+          setMember(solvedExamples, pick.key, def[0] === 'done');
+          setMember(wrongExamples, pick.key, def[0] === 'yet');
+          writeSet('math-learning-solved-examples-v1', solvedExamples);
+          writeSet('math-learning-wrong-examples-v1', wrongExamples);
+          show();
+          updateEnd();
+          updateProgress();
+        });
+        buttons[def[0]] = b;
+        row.appendChild(b);
+      });
+      row.appendChild(used);
+      ex.appendChild(row);
+      if (studyMode) attachAnswerCheck(ex, pick.item, 0, pick.key);
+      show();
+      grid.appendChild(ex);
+    });
+    updateEnd();
   }
 
   var validQuestionKeys = [];
@@ -980,7 +1134,9 @@
     card.hidden = false;
     card.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
     lessonBody.appendChild(card);
-    card.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
+    var isTest = item.el.classList.contains('item-test');
+    if (isTest) buildUnitTest(card, item);
+    else    card.querySelectorAll('.ex').forEach(function (example, exampleIndex) {
       if (studyMode) attachQuestionActions(example, item, exampleIndex);
       attachSolvedCheck(example, item, exampleIndex);
     });
@@ -991,7 +1147,7 @@
       card.insertBefore(visual, insertionPoint);
     }
     if (studyMode) enhanceAnswerStages(card);
-    splitCard(card);
+    if (!isTest) splitCard(card);
     updateAnswerToggle();
 
     items.forEach(function (entry) {

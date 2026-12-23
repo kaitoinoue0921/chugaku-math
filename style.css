@@ -748,7 +748,7 @@ main.page-layout.sidebar-collapsed .sidebar { display:none; }
 
 /* 辞書モード（既定）：進捗・復習・答え入力判定を隠す */
 html[data-mode="dict"] .progress-panel,
-html[data-mode="dict"] .wrong-review-toggle,
+html[data-mode="dict"] .wrong-review-toggle:not(.has-wrong),
 html[data-mode="dict"] .lesson-actions,
 html[data-mode="dict"] .toc-item-status,
 html[data-mode="dict"] .answer-check,
@@ -779,3 +779,32 @@ html[data-mode="dict"] .question-feedback { display:none !important; }
 #lesson-body .ex details > div { overflow-x:auto; }
 @media (max-width: 959px) { .content { scroll-margin-top:100px; } }
 @media (max-width: 600px) { #lesson-body .point .katex-display { font-size:.88em; } }
+
+/* 復習の一覧では、辞書モードでも「解けたので解除」を使えるようにする */
+html[data-mode="dict"] .wrong-review-card .question-feedback { display:flex !important; }
+
+/* 更新情報の帯 */
+.news { margin:0 0 12px; border:1px solid var(--line); border-radius:8px; background:var(--accent-soft); font-size:13px; }
+.news summary { cursor:pointer; padding:8px 14px; }
+.news summary b { color:var(--accent); margin-right:4px; }
+.news summary span { color:var(--muted); margin-left:12px; }
+.news[open] summary span { display:none; }
+.news ul { margin:0; padding:2px 16px 12px 30px; line-height:1.8; }
+.news time { color:var(--muted); margin-right:10px; }
+
+/* 単元末の確認テスト */
+.item-test .test-lead { color:var(--muted); font-size:15px; }
+#lesson-body .test-list { display:grid; grid-template-columns:minmax(0,1fr); gap:0 36px; }
+#lesson-body .item-test .ex .q::before { content:"問題　"; }
+.test-mark { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-size:13px; }
+.test-mark button, .test-again { min-height:36px; padding:6px 16px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; cursor:pointer; }
+.test-mark .test-done[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700; }
+.test-mark .test-yet[aria-pressed="true"] { border-color:#9a6212; color:#9a6212; font-weight:700; }
+:root[data-theme="dark"] .test-mark .test-yet[aria-pressed="true"] { border-color:#e0b050; color:#e0b050; }
+.test-used a, .test-end a { color:var(--accent); }
+.test-end { margin-top:26px; padding-top:16px; border-top:1px solid var(--line); }
+.test-end ul { margin:6px 0 14px; padding-left:22px; line-height:1.9; }
+@container (min-width: 900px) {
+  #lesson-body .test-list { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+}
+@media print { .news { display:none; } }
