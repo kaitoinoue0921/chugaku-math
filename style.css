@@ -862,7 +862,7 @@ html[data-mode="dict"] .wrong-review-card .question-feedback { display:flex !imp
 :root[data-theme=dark]{color-scheme:dark;--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
 :root,:root[data-theme=dark],:root[data-theme=light]{--bg:var(--k-paper);--surface:var(--k-paper);--text:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--accent:var(--k-ink);--accent-soft:var(--k-tint);--g1:var(--k-ink);--g2:var(--k-ink);--g3:var(--k-ink);--point-bg:transparent}
 body{background:var(--k-paper);color:var(--k-ink);font-family:var(--k-sans)}
-body :not(svg *,.katex *,input:is([type=radio],[type=checkbox])){border-radius:0;box-shadow:none}
+body :not(svg *,.katex *,input:is([type=radio],[type=checkbox])){border-radius:0!important;box-shadow:none}
 h1,h2,h3,h4{font-family:var(--k-serif);font-weight:600;letter-spacing:.02em;word-break:auto-phrase;text-wrap:pretty}
 @media(min-width:1000px){body::after{content:"";position:fixed;inset:14px;z-index:40;pointer-events:none;--c:var(--k-line2);background:linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px;background-repeat:no-repeat}}
 @media print{body::after{display:none}}
