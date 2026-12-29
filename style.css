@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
 :root {
   --bg: #fbfaf7;
   --surface: #ffffff;
@@ -11,7 +12,7 @@
   --g3: #9a4b3b;
   --point-bg: #f4f2ec;
 }
-@media (prefers-color-scheme: dark) {
+@media not all {
   :root:not([data-theme="light"]) {
     --bg: #15171a;
     --surface: #1d2024;
@@ -853,3 +854,30 @@ html[data-mode="dict"] .wrong-review-card .question-feedback { display:flex !imp
 .m-try details > div { padding-top:8px; line-height:1.9; }
 .m-gold { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
 .m-gold p { margin:0; padding:8px 0; border-bottom:1px solid var(--line); }
+
+/* ===== 見た目の決まり「見開き」：トップ「小さな実験室」と同じ書体・線・余白。白と墨だけ、明朝の題、1pxの線、角丸・影・塗りなし。
+   既定は明るい表示。暗い表示はボタンで選ぶ。図の色は変えない ===== */
+:root{color-scheme:light;--k-ink:#121212;--k-sub:#626262;--k-line:rgba(18,18,18,.14);--k-line2:rgba(18,18,18,.32);--k-paper:#fff;--k-tint:#f6f6f5;--k-ng:#b3261e;--k-ok:#1d6b3c;
+  --k-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--k-sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--k-mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=dark]{color-scheme:dark;--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
+:root,:root[data-theme=dark],:root[data-theme=light]{--bg:var(--k-paper);--surface:var(--k-paper);--text:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--accent:var(--k-ink);--accent-soft:var(--k-tint);--g1:var(--k-ink);--g2:var(--k-ink);--g3:var(--k-ink);--point-bg:transparent}
+body{background:var(--k-paper);color:var(--k-ink);font-family:var(--k-sans)}
+body :not(svg *,.katex *,input:is([type=radio],[type=checkbox])){border-radius:0!important;box-shadow:none}
+h1,h2,h3,h4{font-family:var(--k-serif);font-weight:600;letter-spacing:.02em;word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:1000px){body::after{content:"";position:fixed;inset:14px;z-index:40;pointer-events:none;--c:var(--k-line2);background:linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px;background-repeat:no-repeat}}
+@media print{body::after{display:none}}
+.look-th{font:inherit;min-height:44px;padding:4px 14px;background:none;color:inherit;border:1px solid var(--k-line2);cursor:pointer}
+.top-title{font-family:var(--k-serif);font-weight:600;letter-spacing:.06em}
+.grade>h2{border-bottom:1px solid var(--k-ink)}.unit>h3{border-left:0;padding-left:0}
+.item h4,.item h5{font-family:var(--k-serif);font-weight:600}.item h4 .no{background:none;color:var(--k-ink);border:1px solid var(--k-line2);font-family:var(--k-mono);font-weight:400}
+.item .cue{background:none;border-left:0;border-top:3px solid var(--k-ink);padding:12px 0 0;font-family:var(--k-serif);font-weight:600}
+.point{padding-inline:0;font-family:var(--k-serif);font-weight:500}
+.top-actions button,.toc-toggle,.content-toolbar button,.lesson-actions button,.test-mark button,.page-nav a,.grade-nav a{min-height:44px}
+.top-actions button:hover,.content-toolbar button:hover,.lesson-actions button:hover,.page-nav a:hover,.grade-nav a:hover{background:none;border-color:var(--k-ink)}
+.lesson-actions button.is-active,.page-nav a.is-active,.construction-tab[aria-pressed=true],.graph-sign-toggle[aria-pressed=true],.test-mark .test-done[aria-pressed=true]{background:none;border-color:var(--k-ink);outline:1px solid var(--k-ink)}
+.toc-item a.is-active{background:none;border-left-color:var(--k-ink);font-weight:700}.toc-item-no,.progress-heading span{font-family:var(--k-mono)}
+.progress-panel,.news{border-width:1px 0 0;background:none;padding-inline:0}.progress-track{height:3px}
+.answer-check-submit{background:none;color:var(--k-ink);border-color:var(--k-ink)}.answer-check-result.is-correct{color:var(--k-ok)}.answer-check-result.is-wrong{color:var(--k-ng)}
+.toc-item.is-review .toc-item-status{color:var(--k-ng)}
+#lesson-body .ex summary{border-color:var(--k-line2);min-height:44px}#lesson-body .ex details[open] summary{background:none}#lesson-body .ex details>div{background:none;border-left:1px solid var(--k-line2)}
+.f-eq{background:none}.f-group h5{border-bottom:1px solid var(--k-ink)}

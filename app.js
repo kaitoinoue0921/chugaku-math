@@ -1415,8 +1415,7 @@
   var themeButton = document.getElementById('theme-toggle');
   var savedTheme = null;
   try { savedTheme = localStorage.getItem('math-learning-theme-v1'); } catch (error) { /* ignore */ }
-  var darkPreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (darkPreferred ? 'dark' : 'light');
+  var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', theme);
     themeButton.textContent = theme === 'dark' ? '明るい表示にする' : '暗い表示にする';
